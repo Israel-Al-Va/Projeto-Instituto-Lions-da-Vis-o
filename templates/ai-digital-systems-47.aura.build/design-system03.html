@@ -1,0 +1,1080 @@
+﻿<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Design System 03 — Pattern Library</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="assets/css2_19fd9cc6b396.css" rel="stylesheet"/>
+<script src="assets/resource_3fa48481346f"></script>
+<script src="assets/lucide_latest_2eebd0ebe8c2"></script>
+<link href="assets/css2_86e10c4bcbd4.css" id="all-fonts-link-font-geist" rel="stylesheet"/>
+<style id="all-fonts-style-font-geist">
+.font-geist { font-family: 'Geist', sans-serif !important; }
+</style>
+<style>
+@keyframes parallaxElement {
+from { transform: translateY(-12%); }
+to { transform: translateY(12%); }
+}
+</style>
+<style>
+@keyframes fadeSlideIn {
+0% { opacity: 0; transform: translateY(30px); filter: blur(8px); }
+100% { opacity: 1; transform: translateY(0); filter: blur(0px); }
+}
+</style>
+<script>
+(function () {
+const style = document.createElement("style");
+style.textContent = `
+.animate-on-scroll { animation-play-state: paused !important; }
+.animate-on-scroll.animate { animation-play-state: running !important; }
+`;
+document.head.appendChild(style);
+const once = true;
+if (!window.__inViewIO) {
+window.__inViewIO = new IntersectionObserver((entries) => {
+entries.forEach((entry) => {
+if (entry.isIntersecting) {
+entry.target.classList.add("animate");
+if (once) window.__inViewIO.unobserve(entry.target);
+}
+});
+}, { threshold: 0.2, rootMargin: "0px 0px -10% 0px" });
+}
+window.initInViewAnimations = function (selector = ".animate-on-scroll") {
+document.querySelectorAll(selector).forEach((el) => {
+window.__inViewIO.observe(el);
+});
+};
+document.addEventListener("DOMContentLoaded", () => initInViewAnimations());
+})();
+</script>
+<script>
+tailwind.config = {
+theme: { extend: {} },
+plugins: [
+function({ addUtilities }) {
+const rotateXUtilities = {};
+const rotateYUtilities = {};
+const rotateZUtilities = {};
+const rotateValues = [0, 5, 10, 15, 20, 30, 45, 75];
+rotateValues.forEach((value) => {
+rotateXUtilities[`.rotate-x-${value}`] = {
+'--tw-rotate-x': `${value}deg`,
+transform: `translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0)) rotateX(var(--tw-rotate-x, 0)) rotateY(var(--tw-rotate-y, 0)) rotateZ(var(--tw-rotate-z, 0)) skewX(var(--tw-skew-x, 0)) skewY(var(--tw-skew-y, 0)) scaleX(var(--tw-scale-x, 1)) scaleY(var(--tw-scale-y, 1))`,
+};
+});
+const perspectiveUtilities = {
+".perspective-none": { perspective: "none" },
+".perspective-dramatic": { perspective: "100px" },
+".perspective-near": { perspective: "300px" },
+".perspective-normal": { perspective: "500px" },
+".perspective-midrange": { perspective: "800px" },
+".perspective-distant": { perspective: "1200px" },
+};
+const transformStyleUtilities = {
+".transform-style-preserve-3d": { "transform-style": "preserve-3d" },
+".transform-style-flat": { "transform-style": "flat" },
+};
+addUtilities({ ...rotateXUtilities, ...rotateYUtilities, ...rotateZUtilities, ...perspectiveUtilities, ...transformStyleUtilities });
+}
+]
+};
+</script>
+<style>
+/* DS NAV */
+.ds-nav { position: sticky; top: 0; z-index: 100; background: rgba(2,6,23,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+.ds-nav-inner { max-width: 80rem; margin: 0 auto; padding: 0.75rem 1.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+.ds-nav a { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.375rem 0.875rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 500; color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); transition: all 0.2s; text-decoration: none; font-family: 'Geist', sans-serif; }
+.ds-nav a:hover { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.2); }
+/* DS SECTION HEADER */
+.ds-section-header { max-width: 80rem; margin: 0 auto; padding: 5rem 1.5rem 2rem; }
+.ds-section-label { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.375rem 0.75rem; border-radius: 9999px; font-size: 0.6875rem; font-weight: 500; color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-family: 'Geist', sans-serif; margin-bottom: 1rem; }
+.ds-section-title { font-size: 2.25rem; font-weight: 400; letter-spacing: -0.04em; color: #fff; font-family: 'Geist', sans-serif; margin: 0; }
+.ds-section-desc { font-size: 1rem; color: rgba(255,255,255,0.5); font-family: 'Geist', sans-serif; margin-top: 0.5rem; max-width: 36rem; line-height: 1.6; }
+.ds-divider { height: 1px; background: linear-gradient(to right, transparent, rgba(255,255,255,0.08), transparent); max-width: 80rem; margin: 0 auto; }
+/* TYPOGRAPHY TABLE */
+.ds-type-table { max-width: 80rem; margin: 0 auto; padding: 0 1.5rem 3rem; }
+.ds-type-row { display: flex; align-items: baseline; gap: 2rem; padding: 1.25rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); flex-wrap: wrap; }
+.ds-type-name { flex: 0 0 140px; font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.35); font-family: 'Geist', sans-serif; font-weight: 500; }
+.ds-type-preview { flex: 1; min-width: 200px; }
+.ds-type-spec { flex: 0 0 auto; font-size: 0.6875rem; color: rgba(255,255,255,0.25); font-family: 'Geist', sans-serif; font-weight: 400; text-align: right; white-space: nowrap; }
+/* COLOR SWATCHES */
+.ds-color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; max-width: 80rem; margin: 0 auto; padding: 0 1.5rem 3rem; }
+.ds-color-card { border-radius: 1rem; overflow: hidden; border: 1px solid rgba(255,255,255,0.06); }
+.ds-color-swatch { height: 100px; }
+.ds-color-info { padding: 0.75rem 1rem; background: rgba(10,10,10,0.8); }
+.ds-color-info p { margin: 0; font-family: 'Geist', sans-serif; }
+.ds-color-info .name { font-size: 0.8125rem; color: #fff; font-weight: 500; }
+.ds-color-info .value { font-size: 0.6875rem; color: rgba(255,255,255,0.4); margin-top: 0.25rem; }
+/* COMPONENT GALLERY */
+.ds-component-grid { max-width: 80rem; margin: 0 auto; padding: 0 1.5rem 3rem; display: flex; flex-direction: column; gap: 2rem; }
+.ds-component-group { background: rgba(10,10,10,0.5); border: 1px solid rgba(255,255,255,0.06); border-radius: 1.5rem; padding: 2rem; }
+.ds-component-label { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.35); font-family: 'Geist', sans-serif; font-weight: 500; margin-bottom: 1.5rem; }
+.ds-states-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+/* LAYOUT SHOWCASE */
+.ds-layout-box { max-width: 80rem; margin: 0 auto; padding: 0 1.5rem 3rem; }
+.ds-layout-example { background: rgba(10,10,10,0.5); border: 1px solid rgba(255,255,255,0.06); border-radius: 1.5rem; padding: 1.5rem; margin-bottom: 1.5rem; overflow: hidden; }
+.ds-layout-tag { display: inline-block; font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.3); font-family: 'Geist', sans-serif; font-weight: 500; margin-bottom: 1rem; background: rgba(255,255,255,0.05); padding: 0.25rem 0.625rem; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.06); }
+/* MOTION GALLERY */
+.ds-motion-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; max-width: 80rem; margin: 0 auto; padding: 0 1.5rem 3rem; }
+.ds-motion-card { background: rgba(10,10,10,0.5); border: 1px solid rgba(255,255,255,0.06); border-radius: 1.5rem; padding: 2rem; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; min-height: 200px; justify-content: center; }
+.ds-motion-label { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.35); font-family: 'Geist', sans-serif; font-weight: 500; }
+.ds-motion-trigger { cursor: pointer; font-size: 0.6875rem; font-family: 'Geist', sans-serif; color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 0.375rem 0.875rem; border-radius: 9999px; transition: all 0.2s; }
+.ds-motion-trigger:hover { background: rgba(255,255,255,0.1); color: #fff; }
+/* ICON GRID */
+.ds-icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; max-width: 80rem; margin: 0 auto; padding: 0 1.5rem 3rem; }
+.ds-icon-card { background: rgba(10,10,10,0.5); border: 1px solid rgba(255,255,255,0.06); border-radius: 1rem; padding: 1.25rem; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; text-align: center; }
+.ds-icon-card .icon-name { font-size: 0.625rem; color: rgba(255,255,255,0.35); font-family: 'Geist', sans-serif; }
+@keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+.ticker-track { animation: ticker 40s linear infinite; width: calc(200% + 16px); }
+.ticker-track:hover { animation-play-state: paused; }
+</style>
+</head>
+<body class="h-full bg-slate-950 text-slate-100 antialiased relative" style="font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial">
+
+<!-- ========== DS STICKY NAV ========== -->
+<nav class="ds-nav">
+<div class="ds-nav-inner">
+<a href="#ds-hero">Hero</a>
+<a href="#ds-typography">Typography</a>
+<a href="#ds-colors">Colors & Surfaces</a>
+<a href="#ds-components">UI Components</a>
+<a href="#ds-layout">Layout & Spacing</a>
+<a href="#ds-motion">Motion & Interaction</a>
+<a href="#ds-icons">Icons</a>
+</div>
+</nav>
+
+<!-- ========================================== -->
+<!-- SECTION 0 — HERO (Exact Clone, Text Adapted) -->
+<!-- ========================================== -->
+<div class="relative h-screen overflow-hidden" id="ds-hero">
+<!-- Decorative grid lines -->
+<div class="pointer-events-none absolute inset-0 z-0">
+<div class="absolute inset-y-0 left-[12.5%] w-px bg-gradient-to-b from-transparent via-white/5 to-transparent"></div>
+<div class="absolute inset-y-0 left-[25%] w-px bg-gradient-to-b from-transparent via-white/5 to-transparent"></div>
+<div class="absolute inset-y-0 left-[37.5%] w-px bg-gradient-to-b from-transparent via-white/5 to-transparent"></div>
+<div class="absolute inset-y-0 left-[50%] w-px bg-gradient-to-b from-transparent via-white/8 to-transparent"></div>
+<div class="absolute inset-y-0 left-[62.5%] w-px bg-gradient-to-b from-transparent via-white/5 to-transparent"></div>
+<div class="absolute inset-y-0 left-[75%] w-px bg-gradient-to-b from-transparent via-white/5 to-transparent"></div>
+<div class="absolute inset-y-0 left-[87.5%] w-px bg-gradient-to-b from-transparent via-white/5 to-transparent"></div>
+<div class="absolute inset-x-0 top-[20%] h-px bg-gradient-to-r from-transparent via-white/5 to-transparent"></div>
+<div class="absolute inset-x-0 top-[40%] h-px bg-gradient-to-r from-transparent via-white/5 to-transparent"></div>
+<div class="absolute inset-x-0 top-[60%] h-px bg-gradient-to-r from-transparent via-white/5 to-transparent"></div>
+<div class="absolute inset-x-0 top-[80%] h-px bg-gradient-to-r from-transparent via-white/5 to-transparent"></div>
+</div>
+<!-- Background image -->
+<img alt="" class="pointer-events-none w-full h-full object-cover absolute top-0 right-0 bottom-0 left-0" src="assets/92a4234b-15fa-4d5f-8821-48d3f9_bbb70a1c82a0.jpg"/>
+<div class="absolute top-0 right-0 bottom-0 left-0"></div>
+<!-- Header -->
+<header class="z-20 border-white/5 border-b relative">
+<div class="flex md:px-8 max-w-7xl mr-auto ml-auto pt-5 pr-6 pb-5 pl-6 items-center justify-between">
+<div class="flex md:gap-6 ring-white/5 ring-1 [animation:fadeSlideIn_1s_ease-out_0.1s_both] rounded-full pt-1 pr-1 pb-1 pl-1 gap-x-4 gap-y-4 items-center">
+<a aria-label="PSYCHO MAKER" class="inline-flex items-center justify-center bg-center w-[120px] h-[36px] bg-[url(https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/f7466370-2832-4fdd-84c2-0932bb0dd850_800w.png)] bg-cover rounded-full" href="#"></a>
+<nav class="hidden md:flex gap-2 gap-x-2 gap-y-2 items-center">
+<a class="inline-flex items-center gap-2 transition hover:bg-white/10 hover:ring-white/20 text-sm font-medium text-white/90 font-geist bg-white/5 ring-white/10 ring-1 rounded-full pt-2 pr-3.5 pb-2 pl-3.5 backdrop-blur-sm" href="#ds-typography">Typography</a>
+<a class="inline-flex items-center gap-2 transition hover:bg-white/10 hover:ring-white/20 text-sm font-medium text-white/90 font-geist bg-white/5 ring-white/10 ring-1 rounded-full pt-2 pr-3.5 pb-2 pl-3.5 backdrop-blur-sm" href="#ds-colors">Colors</a>
+<a class="inline-flex items-center gap-2 transition hover:bg-white/10 hover:ring-white/20 text-sm font-medium text-white/90 font-geist bg-white/5 ring-white/10 ring-1 rounded-full pt-2 pr-3.5 pb-2 pl-3.5 backdrop-blur-sm" href="#ds-components">Components</a>
+<a class="inline-flex items-center gap-2 transition hover:bg-white/10 hover:ring-white/20 text-sm font-medium text-white/90 font-geist bg-white/5 ring-white/10 ring-1 rounded-full pt-2 pr-3.5 pb-2 pl-3.5 backdrop-blur-sm" href="#ds-motion">Motion</a>
+</nav>
+</div>
+<div class="flex ring-white/5 ring-1 rounded-full pt-1 pr-1 pb-1 pl-1 gap-x-2 gap-y-2 items-center">
+<a class="hidden sm:inline-flex items-center gap-2 transition hover:bg-white/10 hover:ring-white/20 [animation:fadeSlideIn_1s_ease-out_0.2s_both] text-sm font-medium text-white/90 font-geist bg-white/5 ring-white/10 ring-1 rounded-full pt-2 pr-3.5 pb-2 pl-3.5 backdrop-blur-sm" href="#ds-layout">Layout Patterns</a>
+<a class="inline-flex items-center gap-2 transition hover:bg-white/15 hover:ring-white/25 ring-white/15 ring-1 [animation:fadeSlideIn_1s_ease-out_0.3s_both] text-sm font-medium text-white/90 font-geist bg-white/10 rounded-full pt-2 pr-3.5 pb-2 pl-3.5 backdrop-blur-sm" href="#ds-icons">Icons</a>
+</div>
+</div>
+</header>
+<!-- Hero Content -->
+<main class="z-20 flex h-[calc(100vh-80px)] relative items-end">
+<section class="md:px-8 md:pb-16 lg:pb-20 w-full max-w-7xl mr-auto ml-auto pr-6 pb-12 pl-6">
+<div class="mb-12 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+<div class="grid grid-cols-1 md:grid-cols-12 md:gap-6 lg:gap-10 gap-x-8 gap-y-8 items-center">
+<div class="md:col-span-5 lg:col-span-5 relative">
+<div class="inline-flex text-xs font-medium text-white/80 font-geist bg-white/5 ring-white/10 ring-1 rounded-full mb-5 pt-1.5 pr-3 pb-1.5 pl-3 backdrop-blur-sm gap-x-2 gap-y-2 items-center [animation:fadeSlideIn_1s_ease-out_0.1s_both]">
+<iconify-icon class="text-white/80" height="16" icon="solar:sparkles-linear" width="16"></iconify-icon>
+<span>DESIGN SYSTEM 03 • Pattern Library</span>
+</div>
+<h1 class="leading-tight sm:text-5xl md:text-5xl lg:text-6xl [animation:fadeSlideIn_1s_ease-out_0.2s_both] text-4xl tracking-tighter font-geist">
+<span>Living Design System</span>
+<span class="block bg-clip-text text-transparent tracking-tighter font-geist bg-gradient-to-r from-white via-white to-white/70">& Pattern Reference</span>
+</h1>
+</div>
+<div class="hidden md:block md:col-span-1 lg:col-span-1 relative">
+<div class="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-white/20 via-white/10 to-white/5 -translate-x-1/2"></div>
+</div>
+<div class="md:col-span-4 lg:col-span-3 [animation:fadeSlideIn_1s_ease-out_0.3s_both] relative">
+<p class="leading-relaxed md:text-lg text-base text-white/70 font-geist">
+Complete catalog of typography, color palette, components, layout patterns, motion behaviors and icon usage extracted from the original design.
+</p>
+<div class="border-white/10 border-t mt-6 pt-6">
+<div class="flex gap-4 text-sm text-white/50 gap-x-4 gap-y-4 items-center">
+<div class="flex items-center gap-2">
+<iconify-icon class="opacity-50" height="16" icon="solar:bolt-linear" width="16"></iconify-icon>
+<span class="font-geist">Exact class reuse</span>
+</div>
+</div>
+</div>
+</div>
+<div class="hidden lg:block lg:col-span-1 relative">
+<div class="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-white/20 via-white/10 to-white/5 -translate-x-1/2"></div>
+</div>
+<div class="md:col-span-12 lg:col-span-2 relative">
+<div class="flex flex-row lg:flex-col gap-x-3 gap-y-3">
+<a class="inline-flex items-center justify-center gap-2 transition hover:bg-white/15 hover:ring-white/25 whitespace-nowrap text-sm font-medium text-white/90 font-geist bg-white/10 ring-white/15 ring-1 rounded-full pt-2.5 pr-4 pb-2.5 pl-4 backdrop-blur-sm [animation:fadeSlideIn_1s_ease-out_0.3s_both]" href="#ds-typography">
+<span>Explore Typography</span>
+<iconify-icon height="16" icon="solar:arrow-right-linear" width="16"></iconify-icon>
+</a>
+<a class="inline-flex items-center justify-center gap-2 ring-1 ring-white/20 transition hover:bg-neutral-100 whitespace-nowrap [animation:fadeSlideIn_1s_ease-out_0.5s_both] text-sm font-medium text-neutral-900 font-geist bg-white rounded-full pt-2.5 pr-4 pb-2.5 pl-4" href="#ds-components">
+<span>View Components</span>
+<iconify-icon height="16" icon="solar:calendar-linear" width="16"></iconify-icon>
+</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+
+<!-- ========================================== -->
+<!-- SECTION 1 — TYPOGRAPHY -->
+<!-- ========================================== -->
+<div id="ds-typography"></div>
+<div class="ds-divider"></div>
+<div class="ds-section-header">
+<div class="ds-section-label"><iconify-icon height="14" icon="solar:text-bold-linear" width="14"></iconify-icon> Section 1</div>
+<h2 class="ds-section-title">Typography</h2>
+<p class="ds-section-desc">All type styles extracted from the reference design. Font: Geist (300–700). Every preview uses the exact original classes.</p>
+</div>
+<div class="ds-type-table">
+
+<div class="ds-type-row">
+<div class="ds-type-name">Heading 1</div>
+<div class="ds-type-preview">
+<h1 class="leading-tight sm:text-5xl md:text-5xl lg:text-6xl text-4xl tracking-tighter font-geist">Transform Your Business</h1>
+</div>
+<div class="ds-type-spec">36px–60px / tight</div>
+</div>
+
+<div class="ds-type-row">
+<div class="ds-type-name">H1 Gradient</div>
+<div class="ds-type-preview">
+<span class="block bg-clip-text text-transparent tracking-tighter font-geist bg-gradient-to-r from-white via-white to-white/70 leading-tight sm:text-5xl md:text-5xl lg:text-6xl text-4xl">with Intelligent AI</span>
+</div>
+<div class="ds-type-spec">36px–60px / gradient</div>
+</div>
+
+<div class="ds-type-row">
+<div class="ds-type-name">Heading 2</div>
+<div class="ds-type-preview">
+<h2 class="text-5xl md:text-6xl font-semibold tracking-tighter text-white leading-[0.95] font-geist">Our Expertise</h2>
+</div>
+<div class="ds-type-spec">48px–60px / 0.95</div>
+</div>
+
+<div class="ds-type-row">
+<div class="ds-type-name">Heading 2 Alt</div>
+<div class="ds-type-preview">
+<h2 class="sm:text-5xl md:text-6xl text-4xl font-normal tracking-tighter font-geist">Complete Digital Platform</h2>
+</div>
+<div class="ds-type-spec">36px–60px / tight</div>
+</div>
+
+<div class="ds-type-row">
+<div class="ds-type-name">Heading 3</div>
+<div class="ds-type-preview">
+<h3 class="text-xl md:text-2xl font-normal tracking-tighter font-geist">Digital Presence</h3>
+</div>
+<div class="ds-type-spec">20px–24px / tight</div>
+</div>
+
+<div class="ds-type-row">
+<div class="ds-type-name">Heading 3 Card</div>
+<div class="ds-type-preview">
+<h3 class="text-xl font-medium text-white tracking-tight leading-none font-geist">Strategy & Branding</h3>
+</div>
+<div class="ds-type-spec">20px / none</div>
+</div>
+
+<div class="ds-type-row">
+<div class="ds-type-name">Bold L</div>
+<div class="ds-type-preview">
+<span class="text-lg font-bold tracking-tighter font-geist text-white">Growth teams</span>
+</div>
+<div class="ds-type-spec">18px / bold</div>
+</div>
+
+<div class="ds-type-row">
+<div class="ds-type-name">Bold M</div>
+<div class="ds-type-preview">
+<span class="text-sm font-medium text-white font-geist">Studio</span>
+</div>
+<div class="ds-type-spec">14px / 500</div>
+</div>
+
+<div class="ds-type-row">
+<div class="ds-type-name">Bold S</div>
+<div class="ds-type-preview">
+<span class="uppercase tracking-wide text-xs font-bold text-white font-geist">EN</span>
+</div>
+<div class="ds-type-spec">12px / bold / uppercase</div>
+</div>
+
+<div class="ds-type-row">
+<div class="ds-type-name">Paragraph L</div>
+<div class="ds-type-preview">
+<p class="leading-relaxed md:text-lg text-base text-white/70 font-geist">We design and build intelligent digital platforms, automation systems and custom infrastructure that modernize, automate and scale your business.</p>
+</div>
+<div class="ds-type-spec">16px–18px / relaxed</div>
+</div>
+
+<div class="ds-type-row">
+<div class="ds-type-name">Regular M</div>
+<div class="ds-type-preview">
+<p class="text-sm text-slate-400 font-geist">Professional websites and digital platforms designed to establish trust.</p>
+</div>
+<div class="ds-type-spec">14px / normal</div>
+</div>
+
+<div class="ds-type-row">
+<div class="ds-type-name">Regular S</div>
+<div class="ds-type-preview">
+<span class="text-xs text-slate-500 font-geist">Response times typically within 1–2 business days.</span>
+</div>
+<div class="ds-type-spec">12px / normal</div>
+</div>
+
+<div class="ds-type-row">
+<div class="ds-type-name">Micro</div>
+<div class="ds-type-preview">
+<span class="text-[11px] text-slate-300/90 font-geist">Fast, responsive pages</span>
+</div>
+<div class="ds-type-spec">11px / normal</div>
+</div>
+
+<div class="ds-type-row">
+<div class="ds-type-name">Pill / Badge</div>
+<div class="ds-type-preview">
+<div class="inline-flex text-xs font-medium text-white/80 font-geist bg-white/5 ring-white/10 ring-1 rounded-full pt-1.5 pr-3 pb-1.5 pl-3 backdrop-blur-sm gap-x-2 gap-y-2 items-center">
+<iconify-icon class="text-white/80" height="16" icon="solar:sparkles-linear" width="16"></iconify-icon>
+<span>PSYCHO MAKER • Digital Systems Studio</span>
+</div>
+</div>
+<div class="ds-type-spec">12px / pill</div>
+</div>
+
+<div class="ds-type-row">
+<div class="ds-type-name">Uppercase Micro</div>
+<div class="ds-type-preview">
+<p class="uppercase text-xs font-medium text-zinc-500 tracking-wide font-geist">Trusted by teams at</p>
+</div>
+<div class="ds-type-spec">12px / uppercase</div>
+</div>
+
+</div>
+
+<!-- ========================================== -->
+<!-- SECTION 2 — COLORS & SURFACES -->
+<!-- ========================================== -->
+<div id="ds-colors"></div>
+<div class="ds-divider"></div>
+<div class="ds-section-header">
+<div class="ds-section-label"><iconify-icon height="14" icon="solar:palette-linear" width="14"></iconify-icon> Section 2</div>
+<h2 class="ds-section-title">Colors & Surfaces</h2>
+<p class="ds-section-desc">Backgrounds, borders, overlays, and gradient swatches from the reference design.</p>
+</div>
+
+<!-- Backgrounds -->
+<div style="max-width:80rem;margin:0 auto;padding:0 1.5rem 1rem;">
+<p class="ds-component-label">Backgrounds</p>
+</div>
+<div class="ds-color-grid">
+<div class="ds-color-card">
+<div class="ds-color-swatch bg-slate-950"></div>
+<div class="ds-color-info"><p class="name">Page Background</p><p class="value">bg-slate-950 · #020617</p></div>
+</div>
+<div class="ds-color-card">
+<div class="ds-color-swatch" style="background:#0A0A0A"></div>
+<div class="ds-color-info"><p class="name">Card Background</p><p class="value">bg-[#0A0A0A]</p></div>
+</div>
+<div class="ds-color-card">
+<div class="ds-color-swatch" style="background:#111"></div>
+<div class="ds-color-info"><p class="name">Card Hover</p><p class="value">hover:bg-[#111]</p></div>
+</div>
+<div class="ds-color-card">
+<div class="ds-color-swatch bg-slate-900/50 backdrop-blur-md"></div>
+<div class="ds-color-info"><p class="name">Glass Surface</p><p class="value">bg-slate-900/50 backdrop-blur-md</p></div>
+</div>
+<div class="ds-color-card">
+<div class="ds-color-swatch bg-white/5"></div>
+<div class="ds-color-info"><p class="name">Subtle Fill</p><p class="value">bg-white/5</p></div>
+</div>
+<div class="ds-color-card">
+<div class="ds-color-swatch bg-white/10"></div>
+<div class="ds-color-info"><p class="name">Medium Fill</p><p class="value">bg-white/10</p></div>
+</div>
+<div class="ds-color-card">
+<div class="ds-color-swatch bg-white"></div>
+<div class="ds-color-info"><p class="name">Solid White</p><p class="value">bg-white (primary CTA)</p></div>
+</div>
+</div>
+
+<!-- Text Colors -->
+<div style="max-width:80rem;margin:0 auto;padding:2rem 1.5rem 1rem;">
+<p class="ds-component-label">Text Colors</p>
+</div>
+<div class="ds-color-grid">
+<div class="ds-color-card">
+<div class="ds-color-swatch bg-slate-950 flex items-center justify-center"><span class="text-white text-lg font-geist font-medium">Aa</span></div>
+<div class="ds-color-info"><p class="name">text-white</p><p class="value">Primary text · #FFFFFF</p></div>
+</div>
+<div class="ds-color-card">
+<div class="ds-color-swatch bg-slate-950 flex items-center justify-center"><span class="text-white/90 text-lg font-geist font-medium">Aa</span></div>
+<div class="ds-color-info"><p class="name">text-white/90</p><p class="value">Nav text · rgba(255,255,255,0.9)</p></div>
+</div>
+<div class="ds-color-card">
+<div class="ds-color-swatch bg-slate-950 flex items-center justify-center"><span class="text-white/70 text-lg font-geist font-medium">Aa</span></div>
+<div class="ds-color-info"><p class="name">text-white/70</p><p class="value">Body text · rgba(255,255,255,0.7)</p></div>
+</div>
+<div class="ds-color-card">
+<div class="ds-color-swatch bg-slate-950 flex items-center justify-center"><span class="text-slate-400 text-lg font-geist font-medium">Aa</span></div>
+<div class="ds-color-info"><p class="name">text-slate-400</p><p class="value">Secondary · #94a3b8</p></div>
+</div>
+<div class="ds-color-card">
+<div class="ds-color-swatch bg-slate-950 flex items-center justify-center"><span class="text-slate-500 text-lg font-geist font-medium">Aa</span></div>
+<div class="ds-color-info"><p class="name">text-slate-500</p><p class="value">Tertiary · #64748b</p></div>
+</div>
+<div class="ds-color-card">
+<div class="ds-color-swatch bg-slate-950 flex items-center justify-center"><span class="text-neutral-900 bg-white rounded px-2 text-lg font-geist font-medium">Aa</span></div>
+<div class="ds-color-info"><p class="name">text-neutral-900</p><p class="value">On-white CTA · #171717</p></div>
+</div>
+</div>
+
+<!-- Gradients -->
+<div style="max-width:80rem;margin:0 auto;padding:2rem 1.5rem 1rem;">
+<p class="ds-component-label">Gradients & Borders</p>
+</div>
+<div class="ds-color-grid">
+<div class="ds-color-card">
+<div class="ds-color-swatch" style="background:linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent)"></div>
+<div class="ds-color-info"><p class="name">Divider Gradient</p><p class="value">from-transparent via-white/10 to-transparent</p></div>
+</div>
+<div class="ds-color-card">
+<div class="ds-color-swatch" style="background:linear-gradient(to right, white, white, rgba(255,255,255,0.7))"></div>
+<div class="ds-color-info"><p class="name">Text Gradient</p><p class="value">from-white via-white to-white/70</p></div>
+</div>
+<div class="ds-color-card">
+<div class="ds-color-swatch" style="background:linear-gradient(to bottom right, rgba(15,23,42,0.9), rgba(2,6,23,0.9))"></div>
+<div class="ds-color-info"><p class="name">CTA Card BG</p><p class="value">from-slate-900/90 to-slate-950/90</p></div>
+</div>
+<div class="ds-color-card">
+<div class="ds-color-swatch" style="border:1px solid rgba(255,255,255,0.1);background:rgba(2,6,23,0.8)"></div>
+<div class="ds-color-info"><p class="name">Ring border</p><p class="value">ring-white/10 · ring-1</p></div>
+</div>
+<div class="ds-color-card">
+<div class="ds-color-swatch" style="border:2px solid rgba(96,165,250,0.5);background:linear-gradient(to bottom, rgba(255,255,255,0.1), rgba(255,255,255,0.05))"></div>
+<div class="ds-color-info"><p class="name">Featured Ring</p><p class="value">ring-2 ring-blue-400/50</p></div>
+</div>
+</div>
+
+<!-- Accent Colors -->
+<div style="max-width:80rem;margin:0 auto;padding:2rem 1.5rem 1rem;">
+<p class="ds-component-label">Accent Glows (Card Visuals)</p>
+</div>
+<div class="ds-color-grid">
+<div class="ds-color-card">
+<div class="ds-color-swatch bg-[#0A0A0A] flex items-center justify-center"><div class="w-16 h-16 rounded-full bg-indigo-500/20 blur-xl"></div></div>
+<div class="ds-color-info"><p class="name">Indigo Glow</p><p class="value">bg-indigo-500/20 blur-xl</p></div>
+</div>
+<div class="ds-color-card">
+<div class="ds-color-swatch bg-[#0A0A0A] flex items-center justify-center"><div class="w-16 h-16 rounded-full bg-emerald-500/20 blur-xl"></div></div>
+<div class="ds-color-info"><p class="name">Emerald Glow</p><p class="value">bg-emerald-500/20 blur-xl</p></div>
+</div>
+<div class="ds-color-card">
+<div class="ds-color-swatch bg-[#0A0A0A] flex items-center justify-center"><div class="w-16 h-16 rounded-full bg-rose-500/20 blur-xl"></div></div>
+<div class="ds-color-info"><p class="name">Rose Glow</p><p class="value">bg-rose-500/20 blur-xl</p></div>
+</div>
+<div class="ds-color-card">
+<div class="ds-color-swatch bg-[#0A0A0A] flex items-center justify-center"><div class="w-16 h-16 rounded-full bg-blue-500/20 blur-xl"></div></div>
+<div class="ds-color-info"><p class="name">Blue Glow</p><p class="value">bg-blue-500/20 blur-xl</p></div>
+</div>
+<div class="ds-color-card">
+<div class="ds-color-swatch bg-[#0A0A0A] flex items-center justify-center"><div class="w-16 h-16 rounded-full bg-blue-400/20 blur-3xl"></div></div>
+<div class="ds-color-info"><p class="name">Blue Ambient</p><p class="value">bg-blue-400/20 blur-3xl</p></div>
+</div>
+</div>
+
+<!-- ========================================== -->
+<!-- SECTION 3 — UI COMPONENTS -->
+<!-- ========================================== -->
+<div id="ds-components"></div>
+<div class="ds-divider"></div>
+<div class="ds-section-header">
+<div class="ds-section-label"><iconify-icon height="14" icon="solar:widget-2-linear" width="14"></iconify-icon> Section 3</div>
+<h2 class="ds-section-title">UI Components</h2>
+<p class="ds-section-desc">Buttons, pills, badges, cards, and interactive elements. All states shown side-by-side.</p>
+</div>
+
+<div class="ds-component-grid">
+
+<!-- BUTTONS -->
+<div class="ds-component-group">
+<p class="ds-component-label">Buttons — Primary (White Solid)</p>
+<div class="ds-states-row">
+<a class="inline-flex items-center justify-center gap-2 rounded-full bg-white text-neutral-900 ring-1 ring-white/20 px-4 py-2.5 text-sm font-medium font-geist hover:bg-neutral-100 transition" href="#">
+<span>Default</span>
+<iconify-icon height="16" icon="solar:arrow-right-linear" width="16"></iconify-icon>
+</a>
+<a class="inline-flex items-center justify-center gap-2 rounded-full bg-neutral-100 text-neutral-900 ring-1 ring-white/20 px-4 py-2.5 text-sm font-medium font-geist" href="#">
+<span>Hover State</span>
+<iconify-icon height="16" icon="solar:arrow-right-linear" width="16"></iconify-icon>
+</a>
+<a class="inline-flex items-center justify-center gap-2 rounded-full bg-white/50 text-neutral-900/50 ring-1 ring-white/10 px-4 py-2.5 text-sm font-medium font-geist pointer-events-none" href="#">
+<span>Disabled</span>
+<iconify-icon height="16" icon="solar:arrow-right-linear" width="16"></iconify-icon>
+</a>
+</div>
+</div>
+
+<div class="ds-component-group">
+<p class="ds-component-label">Buttons — Secondary (Glass)</p>
+<div class="ds-states-row">
+<a class="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 text-white ring-1 ring-white/15 px-4 py-2.5 text-sm font-medium font-geist hover:bg-white/15 transition" href="#">
+<span>Default</span>
+<iconify-icon height="16" icon="solar:bolt-linear" width="16"></iconify-icon>
+</a>
+<a class="inline-flex items-center justify-center gap-2 rounded-full bg-white/15 text-white ring-1 ring-white/25 px-4 py-2.5 text-sm font-medium font-geist" href="#">
+<span>Hover State</span>
+<iconify-icon height="16" icon="solar:bolt-linear" width="16"></iconify-icon>
+</a>
+</div>
+</div>
+
+<div class="ds-component-group">
+<p class="ds-component-label">Buttons — Nav Pill</p>
+<div class="ds-states-row">
+<a class="inline-flex items-center gap-2 transition hover:bg-white/10 hover:ring-white/20 text-sm font-medium text-white/90 font-geist bg-white/5 ring-white/10 ring-1 rounded-full pt-2 pr-3.5 pb-2 pl-3.5 backdrop-blur-sm" href="#">
+<span>Default Nav</span>
+</a>
+<a class="inline-flex items-center gap-2 text-sm font-medium text-white/90 font-geist bg-white/10 ring-white/20 ring-1 rounded-full pt-2 pr-3.5 pb-2 pl-3.5 backdrop-blur-sm" href="#">
+<span>Hover Nav</span>
+</a>
+</div>
+</div>
+
+<div class="ds-component-group">
+<p class="ds-component-label">Buttons — Text Link with Arrow</p>
+<div class="ds-states-row">
+<a class="group inline-flex items-center gap-2 text-sm font-medium font-geist text-white underline decoration-white/30 underline-offset-4 hover:decoration-white/60" href="#">
+<span>Explore what's included</span>
+<iconify-icon class="transition-transform duration-200 group-hover:translate-x-0.5" height="16" icon="solar:arrow-right-linear" width="16"></iconify-icon>
+</a>
+<a class="group inline-flex items-center text-white font-medium hover:text-neutral-300 transition-colors" href="#">
+<span>View all services</span>
+<svg class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+</div>
+</div>
+
+<div class="ds-component-group">
+<p class="ds-component-label">Buttons — Circle Icon</p>
+<div class="ds-states-row">
+<button class="w-12 h-12 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-neutral-400 transition-all duration-300 hover:bg-white hover:text-black hover:scale-110">
+<svg class="lucide lucide-plus" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+</button>
+<button class="w-12 h-12 rounded-full border border-white/10 bg-white flex items-center justify-center text-black scale-110">
+<svg class="lucide lucide-plus" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+</button>
+</div>
+</div>
+
+<!-- PILLS & BADGES -->
+<div class="ds-component-group">
+<p class="ds-component-label">Pills & Badges</p>
+<div class="ds-states-row">
+<div class="inline-flex text-xs font-medium text-white/80 font-geist bg-white/5 ring-white/10 ring-1 rounded-full pt-1.5 pr-3 pb-1.5 pl-3 backdrop-blur-sm gap-x-2 gap-y-2 items-center">
+<iconify-icon class="text-white/80" height="16" icon="solar:sparkles-linear" width="16"></iconify-icon>
+<span>Hero Pill</span>
+</div>
+<div class="inline-flex text-[11px] ring-1 ring-white/10 font-medium text-white/70 font-geist bg-white/5 rounded-full pt-1.5 pr-3 pb-1.5 pl-3 gap-x-2 gap-y-2 items-center">
+<span>Section Pill</span>
+</div>
+<div class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[11px] text-white/80 ring-1 ring-white/15 font-geist">
+<iconify-icon height="14" icon="solar:bolt-linear" width="14"></iconify-icon>
+<span>Tag Pill</span>
+</div>
+<span class="inline-flex items-center gap-1 rounded-full bg-blue-400/20 ring-1 ring-blue-400/40 px-2.5 py-1 text-[10px] font-medium text-blue-200 font-geist">CORE</span>
+<div class="inline-flex items-center gap-2 bg-white/5 ring-1 ring-white/10 px-2 py-1 rounded-full">
+<div class="w-1.5 h-1.5 rounded-full bg-orange-300"></div>
+<span class="text-[10px] text-slate-200 font-geist">Online</span>
+</div>
+</div>
+</div>
+
+<!-- CARDS -->
+<div class="ds-component-group">
+<p class="ds-component-label">Cards — Feature Card (hover to see interaction)</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;">
+<div class="group relative h-96 rounded-[2rem] bg-[#0A0A0A] overflow-hidden border border-white/5 transition-colors duration-500 hover:bg-[#111] hover:border-white/10">
+<div class="absolute inset-0 flex items-center justify-center opacity-80 perspective-[1000px]">
+<div class="relative w-32 h-32 transform transition-transform duration-700 ease-out group-hover:scale-105 group-hover:translate-y-[-10px]">
+<div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent border border-white/10 rounded-2xl transform -translate-x-4 -translate-y-2 -rotate-[15deg] backdrop-blur-[2px] transition-transform duration-500 ease-out group-hover:-translate-x-8 group-hover:-rotate-[20deg]"></div>
+<div class="absolute inset-0 bg-gradient-to-br from-white/15 to-transparent border border-white/15 rounded-2xl transform translate-x-0 translate-y-0 -rotate-[5deg] backdrop-blur-[4px] transition-transform duration-500 delay-75 ease-out group-hover:rotate-0"></div>
+<div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent border border-white/20 rounded-2xl transform translate-x-4 translate-y-2 rotate-[5deg] backdrop-blur-[6px] shadow-2xl transition-transform duration-500 delay-150 ease-out group-hover:translate-x-8 group-hover:rotate-[15deg] flex items-center justify-center">
+<div class="w-12 h-12 rounded-full bg-indigo-500/20 blur-xl"></div>
+</div>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 right-0 p-8 flex items-end justify-between z-10">
+<div class="flex flex-col gap-2 max-w-[70%]">
+<h3 class="text-xl font-medium text-white tracking-tight leading-none group-hover:text-indigo-200 transition-colors">Strategy & Branding</h3>
+<p class="text-xs text-neutral-500 line-clamp-2 leading-relaxed">Positioning, identity systems, and voice definition.</p>
+</div>
+<button class="w-12 h-12 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-neutral-400 transition-all duration-300 group-hover:bg-white group-hover:text-black group-hover:scale-110">
+<svg class="lucide lucide-plus" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- GLASS CARDS -->
+<div class="ds-component-group">
+<p class="ds-component-label">Cards — Glass / Service Card</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;">
+<div class="md:p-6 overflow-hidden bg-slate-900/50 ring-white/10 ring-1 rounded-3xl pt-5 pr-5 pb-5 pl-5 backdrop-blur-md">
+<h3 class="text-xl md:text-2xl font-normal tracking-tighter font-geist">Digital Presence</h3>
+<p class="mt-2 text-sm text-slate-400 font-geist">Professional websites and digital platforms designed to establish trust.</p>
+<div class="mt-5 rounded-2xl bg-black/30 ring-1 ring-white/10 p-4">
+<div class="flex items-center justify-between">
+<div class="inline-flex items-center gap-2 text-xs text-slate-300 font-geist">
+<iconify-icon class="opacity-80" height="16" icon="solar:chart-square-linear" width="16"></iconify-icon>
+<span>Platform signals</span>
+</div>
+<div class="inline-flex items-center gap-2 bg-white/5 ring-1 ring-white/10 px-2 py-1 rounded-full">
+<div class="w-1.5 h-1.5 rounded-full bg-orange-300"></div>
+<span class="text-[10px] text-slate-200 font-geist">Online</span>
+</div>
+</div>
+</div>
+</div>
+<div class="rounded-3xl bg-slate-900/50 ring-1 ring-white/10 backdrop-blur-md p-6 md:p-8 flex flex-col">
+<h3 class="text-xl font-normal tracking-tight font-geist">Local Businesses</h3>
+<p class="mt-2 text-sm text-slate-400 font-geist">Modernize your digital presence and streamline operations.</p>
+<ul class="mt-6 space-y-3">
+<li class="flex items-start gap-3 text-sm text-slate-300 font-geist">
+<iconify-icon class="text-blue-300 shrink-0 mt-0.5" height="20" icon="solar:check-circle-linear" width="20"></iconify-icon>
+<span>Professional website platform</span>
+</li>
+<li class="flex items-start gap-3 text-sm text-slate-300 font-geist">
+<iconify-icon class="text-blue-300 shrink-0 mt-0.5" height="20" icon="solar:check-circle-linear" width="20"></iconify-icon>
+<span>Automation for admin tasks</span>
+</li>
+</ul>
+<a class="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-white/10 text-white ring-1 ring-white/15 px-4 py-2.5 text-sm font-medium font-geist hover:bg-white/15 transition w-full" href="#">
+<span>Start</span>
+</a>
+</div>
+</div>
+</div>
+
+<!-- FEATURED CARD -->
+<div class="ds-component-group">
+<p class="ds-component-label">Cards — Featured (Blue Ring)</p>
+<div style="max-width:360px;">
+<div class="relative rounded-3xl overflow-hidden ring-2 ring-blue-400/50 bg-gradient-to-b from-white/10 to-white/5 backdrop-blur-md p-6 md:p-8 flex flex-col">
+<div class="absolute top-4 right-4">
+<span class="inline-flex items-center gap-1 rounded-full bg-blue-400/20 ring-1 ring-blue-400/40 px-2.5 py-1 text-[10px] font-medium text-blue-200 font-geist">CORE</span>
+</div>
+<h3 class="text-xl font-normal tracking-tight font-geist">Restaurants</h3>
+<p class="mt-2 text-sm text-slate-200/80 font-geist">End-to-end systems that connect orders, reservations, menus and dashboards.</p>
+<a class="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-white text-neutral-900 ring-1 ring-white/20 px-4 py-2.5 text-sm font-medium font-geist hover:bg-neutral-100 transition w-full" href="#">
+<span>View restaurant systems</span>
+</a>
+</div>
+</div>
+</div>
+
+<!-- SOCIAL ICONS -->
+<div class="ds-component-group">
+<p class="ds-component-label">Social Icons</p>
+<div class="ds-states-row">
+<a aria-label="Social" class="w-9 h-9 rounded-full bg-white/5 ring-1 ring-white/10 flex items-center justify-center text-slate-400 hover:bg-white/10 hover:text-white transition" href="#">
+<iconify-icon height="18" icon="solar:star-linear" width="18"></iconify-icon>
+</a>
+<a aria-label="Social" class="w-9 h-9 rounded-full bg-white/5 ring-1 ring-white/10 flex items-center justify-center text-slate-400 hover:bg-white/10 hover:text-white transition" href="#">
+<iconify-icon height="18" icon="solar:global-linear" width="18"></iconify-icon>
+</a>
+<a aria-label="Social" class="w-9 h-9 rounded-full bg-white/5 ring-1 ring-white/10 flex items-center justify-center text-slate-400 hover:bg-white/10 hover:text-white transition" href="#">
+<iconify-icon height="18" icon="solar:letter-linear" width="18"></iconify-icon>
+</a>
+</div>
+</div>
+
+<!-- CONTACT ITEMS -->
+<div class="ds-component-group">
+<p class="ds-component-label">Contact Row</p>
+<div class="ds-states-row">
+<a class="text-sm text-slate-400 hover:text-white transition font-geist inline-flex items-center gap-2" href="#">
+<span class="inline-flex w-7 h-7 items-center justify-center rounded-full bg-white/5 ring-1 ring-white/10">
+<iconify-icon class="text-slate-300" height="14" icon="solar:letter-linear" width="14"></iconify-icon>
+</span>
+<span>hello@psychomaker.studio</span>
+</a>
+<a class="text-sm text-slate-400 hover:text-white transition font-geist inline-flex items-center gap-2" href="#">
+<span class="inline-flex w-7 h-7 items-center justify-center rounded-full bg-white/5 ring-1 ring-white/10">
+<iconify-icon class="text-slate-300" height="14" icon="solar:phone-linear" width="14"></iconify-icon>
+</span>
+<span>+1 (000) 000-0000</span>
+</a>
+</div>
+</div>
+
+</div>
+
+<!-- ========================================== -->
+<!-- SECTION 4 — LAYOUT & SPACING -->
+<!-- ========================================== -->
+<div id="ds-layout"></div>
+<div class="ds-divider"></div>
+<div class="ds-section-header">
+<div class="ds-section-label"><iconify-icon height="14" icon="solar:layers-minimalistic-linear" width="14"></iconify-icon> Section 4</div>
+<h2 class="ds-section-title">Layout & Spacing</h2>
+<p class="ds-section-desc">Container sizes, grid systems, and section padding patterns from the reference.</p>
+</div>
+<div class="ds-layout-box">
+
+<div class="ds-layout-example">
+<div class="ds-layout-tag">Hero Layout — 12-col grid (5 + 1 + 3 + 1 + 2)</div>
+<div class="grid grid-cols-1 md:grid-cols-12 md:gap-6 lg:gap-10 gap-x-8 gap-y-8 items-center" style="min-height:120px;">
+<div class="md:col-span-5 lg:col-span-5 bg-white/5 rounded-2xl p-4 ring-1 ring-white/10">
+<span class="text-xs text-white/40 font-geist">col-span-5 · Headline</span>
+</div>
+<div class="hidden md:block md:col-span-1 lg:col-span-1 relative" style="min-height:80px;">
+<div class="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-white/20 via-white/10 to-white/5 -translate-x-1/2"></div>
+</div>
+<div class="md:col-span-4 lg:col-span-3 bg-white/5 rounded-2xl p-4 ring-1 ring-white/10">
+<span class="text-xs text-white/40 font-geist">col-span-3 · Description</span>
+</div>
+<div class="hidden lg:block lg:col-span-1 relative" style="min-height:80px;">
+<div class="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-white/20 via-white/10 to-white/5 -translate-x-1/2"></div>
+</div>
+<div class="md:col-span-12 lg:col-span-2 bg-white/5 rounded-2xl p-4 ring-1 ring-white/10">
+<span class="text-xs text-white/40 font-geist">col-span-2 · CTAs</span>
+</div>
+</div>
+</div>
+
+<div class="ds-layout-example">
+<div class="ds-layout-tag">Features Grid — 4 columns</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="h-32 rounded-[2rem] bg-[#0A0A0A] border border-white/5 flex items-center justify-center"><span class="text-xs text-white/30 font-geist">Card 1</span></div>
+<div class="h-32 rounded-[2rem] bg-[#0A0A0A] border border-white/5 flex items-center justify-center"><span class="text-xs text-white/30 font-geist">Card 2</span></div>
+<div class="h-32 rounded-[2rem] bg-[#0A0A0A] border border-white/5 flex items-center justify-center"><span class="text-xs text-white/30 font-geist">Card 3</span></div>
+<div class="h-32 rounded-[2rem] bg-[#0A0A0A] border border-white/5 flex items-center justify-center"><span class="text-xs text-white/30 font-geist">Card 4</span></div>
+</div>
+</div>
+
+<div class="ds-layout-example">
+<div class="ds-layout-tag">Split Layout — 7 + 5 columns (Showcase)</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+<div class="lg:col-span-7 bg-white/5 rounded-3xl ring-1 ring-white/10 aspect-[16/11] md:aspect-[5/4] flex items-center justify-center">
+<span class="text-xs text-white/30 font-geist">col-span-7 · Image</span>
+</div>
+<div class="lg:col-span-5 bg-white/5 rounded-2xl p-6 ring-1 ring-white/10" style="min-height:200px;">
+<span class="text-xs text-white/40 font-geist">col-span-5 · Content</span>
+</div>
+</div>
+</div>
+
+<div class="ds-layout-example">
+<div class="ds-layout-tag">Services Grid — 3 columns</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+<div class="bg-slate-900/50 ring-white/10 ring-1 rounded-3xl p-5 backdrop-blur-md" style="min-height:120px;"><span class="text-xs text-white/30 font-geist">Service 1</span></div>
+<div class="rounded-3xl overflow-hidden ring-1 ring-white/15 bg-gradient-to-b from-white/10 to-white/5 backdrop-blur-md p-5" style="min-height:120px;"><span class="text-xs text-white/30 font-geist">Service 2 (featured)</span></div>
+<div class="bg-slate-900/50 ring-white/10 ring-1 rounded-3xl p-5 backdrop-blur-md" style="min-height:120px;"><span class="text-xs text-white/30 font-geist">Service 3</span></div>
+</div>
+</div>
+
+<!-- Spacing reference -->
+<div class="ds-layout-example">
+<div class="ds-layout-tag">Spacing Tokens</div>
+<div style="display:flex;flex-direction:column;gap:0.75rem;">
+<div style="display:flex;align-items:center;gap:1rem;">
+<div style="width:80px;font-size:0.6875rem;color:rgba(255,255,255,0.35);font-family:'Geist',sans-serif;">max-w-7xl</div>
+<div style="flex:1;height:2px;background:rgba(255,255,255,0.1);border-radius:1px;"></div>
+<div style="font-size:0.6875rem;color:rgba(255,255,255,0.25);font-family:'Geist',sans-serif;">80rem / 1280px</div>
+</div>
+<div style="display:flex;align-items:center;gap:1rem;">
+<div style="width:80px;font-size:0.6875rem;color:rgba(255,255,255,0.35);font-family:'Geist',sans-serif;">px-6 md:px-8</div>
+<div style="flex:1;height:2px;background:rgba(255,255,255,0.1);border-radius:1px;"></div>
+<div style="font-size:0.6875rem;color:rgba(255,255,255,0.25);font-family:'Geist',sans-serif;">24px / 32px</div>
+</div>
+<div style="display:flex;align-items:center;gap:1rem;">
+<div style="width:80px;font-size:0.6875rem;color:rgba(255,255,255,0.35);font-family:'Geist',sans-serif;">py-16 lg:py-24</div>
+<div style="flex:1;height:2px;background:rgba(255,255,255,0.1);border-radius:1px;"></div>
+<div style="font-size:0.6875rem;color:rgba(255,255,255,0.25);font-family:'Geist',sans-serif;">64px / 96px</div>
+</div>
+<div style="display:flex;align-items:center;gap:1rem;">
+<div style="width:80px;font-size:0.6875rem;color:rgba(255,255,255,0.35);font-family:'Geist',sans-serif;">gap-6 lg:gap-8</div>
+<div style="flex:1;height:2px;background:rgba(255,255,255,0.1);border-radius:1px;"></div>
+<div style="font-size:0.6875rem;color:rgba(255,255,255,0.25);font-family:'Geist',sans-serif;">24px / 32px</div>
+</div>
+<div style="display:flex;align-items:center;gap:1rem;">
+<div style="width:80px;font-size:0.6875rem;color:rgba(255,255,255,0.35);font-family:'Geist',sans-serif;">rounded-3xl</div>
+<div style="flex:1;height:2px;background:rgba(255,255,255,0.1);border-radius:1px;"></div>
+<div style="font-size:0.6875rem;color:rgba(255,255,255,0.25);font-family:'Geist',sans-serif;">1.5rem border-radius</div>
+</div>
+<div style="display:flex;align-items:center;gap:1rem;">
+<div style="width:80px;font-size:0.6875rem;color:rgba(255,255,255,0.35);font-family:'Geist',sans-serif;">rounded-[2rem]</div>
+<div style="flex:1;height:2px;background:rgba(255,255,255,0.1);border-radius:1px;"></div>
+<div style="font-size:0.6875rem;color:rgba(255,255,255,0.25);font-family:'Geist',sans-serif;">2rem border-radius (cards)</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- ========================================== -->
+<!-- SECTION 5 — MOTION & INTERACTION -->
+<!-- ========================================== -->
+<div id="ds-motion"></div>
+<div class="ds-divider"></div>
+<div class="ds-section-header">
+<div class="ds-section-label"><iconify-icon height="14" icon="solar:rocket-linear" width="14"></iconify-icon> Section 5</div>
+<h2 class="ds-section-title">Motion & Interaction</h2>
+<p class="ds-section-desc">All animation keyframes, entrance effects, hover transitions, and scroll behaviors.</p>
+</div>
+
+<div class="ds-motion-grid">
+
+<!-- fadeSlideIn -->
+<div class="ds-motion-card">
+<div class="ds-motion-label">fadeSlideIn</div>
+<div id="motion-fadeslide" class="text-lg font-geist text-white/80" style="transition:all 0.3s;">Hello World</div>
+<button class="ds-motion-trigger" onclick="var el=document.getElementById('motion-fadeslide');el.style.animation='none';el.offsetHeight;el.style.animation='fadeSlideIn 1s ease-out 0s both';">Replay</button>
+<div style="font-size:0.625rem;color:rgba(255,255,255,0.2);font-family:'Geist',sans-serif;text-align:center;">fadeSlideIn 1s ease-out · blur(8px) → blur(0) · translateY(30px) → 0</div>
+</div>
+
+<!-- Hover Lift -->
+<div class="ds-motion-card">
+<div class="ds-motion-label">Card Hover Lift</div>
+<div class="group relative w-40 h-24 rounded-[2rem] bg-[#0A0A0A] overflow-hidden border border-white/5 transition-colors duration-500 hover:bg-[#111] hover:border-white/10 flex items-center justify-center cursor-pointer">
+<div class="relative w-16 h-16 transform transition-transform duration-700 ease-out group-hover:scale-105 group-hover:translate-y-[-10px]">
+<div class="absolute inset-0 bg-gradient-to-br from-white/15 to-transparent border border-white/15 rounded-xl"></div>
+</div>
+</div>
+<div style="font-size:0.625rem;color:rgba(255,255,255,0.2);font-family:'Geist',sans-serif;">scale-105 · translate-y-[-10px] · 700ms ease-out</div>
+</div>
+
+<!-- Button Hover -->
+<div class="ds-motion-card">
+<div class="ds-motion-label">Button Hover Scale</div>
+<button class="w-12 h-12 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-neutral-400 transition-all duration-300 hover:bg-white hover:text-black hover:scale-110 cursor-pointer">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+</button>
+<div style="font-size:0.625rem;color:rgba(255,255,255,0.2);font-family:'Geist',sans-serif;">scale-110 · bg-white · 300ms</div>
+</div>
+
+<!-- Ticker -->
+<div class="ds-motion-card" style="grid-column:span 2;">
+<div class="ds-motion-label">Ticker / Marquee</div>
+<div class="overflow-hidden relative w-full" style="mask-image:linear-gradient(to right,transparent,black 15%,black 85%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,black 15%,black 85%,transparent);">
+<div class="ticker-track flex gap-16 pt-2 pb-2 items-center">
+<div class="flex gap-16 shrink-0 items-center">
+<span class="text-lg font-normal tracking-tighter text-zinc-400 hover:text-white transition-colors duration-300">Local brands</span>
+<span class="text-lg font-bold tracking-tighter text-zinc-400 hover:text-white transition-colors duration-300">Restaurant groups</span>
+<span class="text-lg font-semibold tracking-tighter text-zinc-400 hover:text-white transition-colors duration-300">Startups</span>
+<span class="text-lg font-normal tracking-tighter text-zinc-400 hover:text-white transition-colors duration-300">Modern companies</span>
+</div>
+<div class="flex gap-16 shrink-0 items-center">
+<span class="text-lg font-normal tracking-tighter text-zinc-400">Local brands</span>
+<span class="text-lg font-bold tracking-tighter text-zinc-400">Restaurant groups</span>
+<span class="text-lg font-semibold tracking-tighter text-zinc-400">Startups</span>
+<span class="text-lg font-normal tracking-tighter text-zinc-400">Modern companies</span>
+</div>
+</div>
+</div>
+<div style="font-size:0.625rem;color:rgba(255,255,255,0.2);font-family:'Geist',sans-serif;">ticker 40s linear infinite · pauses on hover</div>
+</div>
+
+<!-- Spin -->
+<div class="ds-motion-card">
+<div class="ds-motion-label">Spin (Focus Ring)</div>
+<div class="relative w-20 h-20 flex items-center justify-center">
+<div class="absolute inset-0 rounded-full border border-white/5"></div>
+<div class="absolute inset-0 animate-[spin_12s_linear_infinite] opacity-30">
+<div class="absolute top-0 left-1/2 w-0.5 h-2 bg-white -translate-x-1/2"></div>
+<div class="absolute bottom-0 left-1/2 w-0.5 h-2 bg-white -translate-x-1/2"></div>
+<div class="absolute left-0 top-1/2 w-2 h-0.5 bg-white -translate-y-1/2"></div>
+<div class="absolute right-0 top-1/2 w-2 h-0.5 bg-white -translate-y-1/2"></div>
+</div>
+<div class="w-2 h-2 rounded-full bg-white shadow-[0_0_15px_rgba(255,255,255,0.8)]"></div>
+</div>
+<div style="font-size:0.625rem;color:rgba(255,255,255,0.2);font-family:'Geist',sans-serif;">spin 12s linear infinite</div>
+</div>
+
+<!-- Scroll Reveal -->
+<div class="ds-motion-card">
+<div class="ds-motion-label">Scroll Reveal (animate-on-scroll)</div>
+<div class="animate-on-scroll [animation:fadeSlideIn_1s_ease-out_0.1s_both]">
+<div class="bg-white/5 ring-1 ring-white/10 rounded-xl p-3 text-xs font-geist text-white/60">This element animates when scrolled into view using IntersectionObserver.</div>
+</div>
+<div style="font-size:0.625rem;color:rgba(255,255,255,0.2);font-family:'Geist',sans-serif;">.animate-on-scroll · threshold: 0.2</div>
+</div>
+
+<!-- Parallax -->
+<div class="ds-motion-card">
+<div class="ds-motion-label">Parallax (scroll-driven)</div>
+<div class="w-20 h-20 rounded-xl overflow-hidden ring-1 ring-white/10">
+<div class="w-full h-full bg-gradient-to-br from-blue-500/20 to-indigo-500/20 [animation:parallaxElement_linear_both] [animation-timeline:view()] [animation-range:entry_0%_entry_100%]"></div>
+</div>
+<div style="font-size:0.625rem;color:rgba(255,255,255,0.2);font-family:'Geist',sans-serif;">parallaxElement · translateY(-12% → 12%) · scroll-driven</div>
+</div>
+
+</div>
+
+<!-- ========================================== -->
+<!-- SECTION 6 — ICONS -->
+<!-- ========================================== -->
+<div id="ds-icons"></div>
+<div class="ds-divider"></div>
+<div class="ds-section-header">
+<div class="ds-section-label"><iconify-icon height="14" icon="solar:star-linear" width="14"></iconify-icon> Section 6</div>
+<h2 class="ds-section-title">Icons</h2>
+<p class="ds-section-desc">Iconify Solar Linear icon set. All icons used in the reference, shown at their original sizes.</p>
+</div>
+
+<div class="ds-icon-grid">
+<div class="ds-icon-card">
+<iconify-icon class="text-white/80" height="24" icon="solar:sparkles-linear" width="24"></iconify-icon>
+<span class="icon-name">sparkles-linear</span>
+<span class="icon-name">16px</span>
+</div>
+<div class="ds-icon-card">
+<iconify-icon class="text-white/80" height="24" icon="solar:bolt-linear" width="24"></iconify-icon>
+<span class="icon-name">bolt-linear</span>
+<span class="icon-name">14–16px</span>
+</div>
+<div class="ds-icon-card">
+<iconify-icon class="text-white/80" height="24" icon="solar:arrow-right-linear" width="24"></iconify-icon>
+<span class="icon-name">arrow-right-linear</span>
+<span class="icon-name">16–20px</span>
+</div>
+<div class="ds-icon-card">
+<iconify-icon class="text-white/80" height="24" icon="solar:calendar-linear" width="24"></iconify-icon>
+<span class="icon-name">calendar-linear</span>
+<span class="icon-name">16–20px</span>
+</div>
+<div class="ds-icon-card">
+<iconify-icon class="text-white/80" height="24" icon="solar:check-circle-linear" width="24"></iconify-icon>
+<span class="icon-name">check-circle-linear</span>
+<span class="icon-name">20px</span>
+</div>
+<div class="ds-icon-card">
+<iconify-icon class="text-white/80" height="24" icon="solar:chart-square-linear" width="24"></iconify-icon>
+<span class="icon-name">chart-square-linear</span>
+<span class="icon-name">16px</span>
+</div>
+<div class="ds-icon-card">
+<iconify-icon class="text-white/80" height="24" icon="solar:server-square-linear" width="24"></iconify-icon>
+<span class="icon-name">server-square-linear</span>
+<span class="icon-name">16px</span>
+</div>
+<div class="ds-icon-card">
+<iconify-icon class="text-white/80" height="24" icon="solar:widget-2-linear" width="24"></iconify-icon>
+<span class="icon-name">widget-2-linear</span>
+<span class="icon-name">14px</span>
+</div>
+<div class="ds-icon-card">
+<iconify-icon class="text-white/80" height="24" icon="solar:shield-check-linear" width="24"></iconify-icon>
+<span class="icon-name">shield-check-linear</span>
+<span class="icon-name">14px</span>
+</div>
+<div class="ds-icon-card">
+<iconify-icon class="text-white/80" height="24" icon="solar:layers-minimalistic-linear" width="24"></iconify-icon>
+<span class="icon-name">layers-minimalistic-linear</span>
+<span class="icon-name">14px</span>
+</div>
+<div class="ds-icon-card">
+<iconify-icon class="text-white/80" height="24" icon="solar:rocket-linear" width="24"></iconify-icon>
+<span class="icon-name">rocket-linear</span>
+<span class="icon-name">16px</span>
+</div>
+<div class="ds-icon-card">
+<iconify-icon class="text-white/80" height="24" icon="solar:star-linear" width="24"></iconify-icon>
+<span class="icon-name">star-linear</span>
+<span class="icon-name">18px</span>
+</div>
+<div class="ds-icon-card">
+<iconify-icon class="text-white/80" height="24" icon="solar:global-linear" width="24"></iconify-icon>
+<span class="icon-name">global-linear</span>
+<span class="icon-name">18px</span>
+</div>
+<div class="ds-icon-card">
+<iconify-icon class="text-white/80" height="24" icon="solar:letter-linear" width="24"></iconify-icon>
+<span class="icon-name">letter-linear</span>
+<span class="icon-name">14–18px</span>
+</div>
+<div class="ds-icon-card">
+<iconify-icon class="text-white/80" height="24" icon="solar:phone-linear" width="24"></iconify-icon>
+<span class="icon-name">phone-linear</span>
+<span class="icon-name">14px</span>
+</div>
+<div class="ds-icon-card">
+<iconify-icon class="text-white/80" height="24" icon="solar:chat-round-linear" width="24"></iconify-icon>
+<span class="icon-name">chat-round-linear</span>
+<span class="icon-name">14px</span>
+</div>
+</div>
+
+<!-- Icon size variants -->
+<div style="max-width:80rem;margin:0 auto;padding:0 1.5rem 1rem;">
+<p class="ds-component-label">Size Variants & Color Inheritance</p>
+</div>
+<div style="max-width:80rem;margin:0 auto;padding:0 1.5rem 4rem;display:flex;gap:2rem;flex-wrap:wrap;align-items:end;">
+<div style="text-align:center;">
+<iconify-icon class="text-white/80" height="14" icon="solar:bolt-linear" width="14"></iconify-icon>
+<div style="font-size:0.5625rem;color:rgba(255,255,255,0.25);font-family:'Geist',sans-serif;margin-top:0.25rem;">14px</div>
+</div>
+<div style="text-align:center;">
+<iconify-icon class="text-white/80" height="16" icon="solar:bolt-linear" width="16"></iconify-icon>
+<div style="font-size:0.5625rem;color:rgba(255,255,255,0.25);font-family:'Geist',sans-serif;margin-top:0.25rem;">16px</div>
+</div>
+<div style="text-align:center;">
+<iconify-icon class="text-white/80" height="18" icon="solar:bolt-linear" width="18"></iconify-icon>
+<div style="font-size:0.5625rem;color:rgba(255,255,255,0.25);font-family:'Geist',sans-serif;margin-top:0.25rem;">18px</div>
+</div>
+<div style="text-align:center;">
+<iconify-icon class="text-white/80" height="20" icon="solar:bolt-linear" width="20"></iconify-icon>
+<div style="font-size:0.5625rem;color:rgba(255,255,255,0.25);font-family:'Geist',sans-serif;margin-top:0.25rem;">20px</div>
+</div>
+<div style="text-align:center;">
+<iconify-icon class="text-white/80" height="24" icon="solar:bolt-linear" width="24"></iconify-icon>
+<div style="font-size:0.5625rem;color:rgba(255,255,255,0.25);font-family:'Geist',sans-serif;margin-top:0.25rem;">24px</div>
+</div>
+<div style="width:1px;height:32px;background:rgba(255,255,255,0.06);"></div>
+<div style="text-align:center;">
+<iconify-icon class="text-blue-300" height="20" icon="solar:check-circle-linear" width="20"></iconify-icon>
+<div style="font-size:0.5625rem;color:rgba(255,255,255,0.25);font-family:'Geist',sans-serif;margin-top:0.25rem;">blue-300</div>
+</div>
+<div style="text-align:center;">
+<iconify-icon class="text-slate-300" height="20" icon="solar:check-circle-linear" width="20"></iconify-icon>
+<div style="font-size:0.5625rem;color:rgba(255,255,255,0.25);font-family:'Geist',sans-serif;margin-top:0.25rem;">slate-300</div>
+</div>
+<div style="text-align:center;">
+<iconify-icon class="text-slate-400" height="20" icon="solar:check-circle-linear" width="20"></iconify-icon>
+<div style="font-size:0.5625rem;color:rgba(255,255,255,0.25);font-family:'Geist',sans-serif;margin-top:0.25rem;">slate-400</div>
+</div>
+<div style="text-align:center;">
+<iconify-icon class="text-white/80" height="20" icon="solar:check-circle-linear" width="20"></iconify-icon>
+<div style="font-size:0.5625rem;color:rgba(255,255,255,0.25);font-family:'Geist',sans-serif;margin-top:0.25rem;">white/80</div>
+</div>
+</div>
+
+<!-- Footer spacer -->
+<div style="padding:2rem 0;"></div>
+
+<script src="assets/iconify-icon_e19829e7f0e8.js"></script>
+</body></html>

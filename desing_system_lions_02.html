@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Design System 02 — Hospital de Olhos Lions</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+<!-- Tailwind CSS (CDN for standalone file) -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Iconify -->
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Plus Jakarta Sans', 'sans-serif'],
+        body: ['Inter', 'sans-serif'],
+      },
+      colors: {
+        brand: {
+          50: '#f0f9ff',
+          100: '#e0f2fe',
+          200: '#bae6fd',
+          300: '#7dd3fc',
+          400: '#38bdf8',
+          500: '#0ea5e9', // Primary Blue
+          600: '#0284c7',
+          700: '#0369a1',
+          800: '#075985',
+          900: '#0c4a6e',
+          950: '#082f49',
+        },
+        medical: {
+          light: '#f0fdf4',
+          primary: '#10b981', // Emerald for health
+          dark: '#047857',
+        }
+      }
+    }
+  }
+}
+</script>
+
+<style>
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #f8fafc; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* Typography Basics */
+.font-sans { font-family: 'Plus Jakarta Sans', sans-serif; }
+.font-body { font-family: 'Inter', sans-serif; }
+
+/* Scroll Animations */
+@keyframes fadeSlideIn {
+  0% { opacity: 0; transform: translateY(30px); filter: blur(8px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0px); }
+}
+.animate-on-scroll { animation-play-state: paused !important; opacity: 0; }
+.animate-on-scroll.animate { 
+  animation: fadeSlideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
+  animation-play-state: running !important; 
+}
+
+/* DS Nav */
+.ds-nav { 
+  position: sticky; top: 0; z-index: 100; 
+  background: rgba(255,255,255,0.92); 
+  backdrop-filter: blur(16px); 
+  border-bottom: 1px solid rgba(0,0,0,0.06); 
+}
+.ds-nav-inner { 
+  max-width: 80rem; margin: 0 auto; padding: 0.75rem 1.5rem; 
+  display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; 
+}
+.ds-nav a { 
+  display: inline-flex; align-items: center; gap: 0.375rem; 
+  padding: 0.375rem 0.875rem; border-radius: 9999px; 
+  font-size: 0.75rem; font-weight: 500; 
+  color: rgba(15,23,42,0.7); 
+  background: rgba(0,0,0,0.03); 
+  border: 1px solid rgba(0,0,0,0.05); 
+  transition: all 0.2s; text-decoration: none; 
+}
+.ds-nav a:hover { 
+  background: rgba(0,0,0,0.06); color: #0f172a; border-color: rgba(0,0,0,0.1); 
+}
+
+/* Section Styling */
+.ds-section-header { max-width: 80rem; margin: 0 auto; padding: 5rem 1.5rem 2rem; }
+.ds-section-label { 
+  display: inline-flex; align-items: center; gap: 0.5rem; 
+  padding: 0.375rem 0.75rem; border-radius: 9999px; 
+  font-size: 0.6875rem; font-weight: 600; 
+  color: #0ea5e9; background: #f0f9ff; 
+  border: 1px solid #bae6fd; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em;
+}
+.ds-section-title { font-size: 2.25rem; font-weight: 600; letter-spacing: -0.04em; color: #0f172a; margin: 0; }
+.ds-section-desc { font-size: 1rem; color: #64748b; margin-top: 0.5rem; max-width: 36rem; line-height: 1.6; }
+.ds-divider { height: 1px; background: linear-gradient(to right, transparent, rgba(0,0,0,0.08), transparent); max-width: 80rem; margin: 0 auto; }
+
+/* Grid Systems */
+.ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; max-width: 80rem; margin: 0 auto; padding: 0 1.5rem 3rem; }
+
+/* Color Cards */
+.ds-color-card { border-radius: 1rem; overflow: hidden; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); background: #fff;}
+.ds-color-swatch { height: 100px; }
+.ds-color-info { padding: 0.75rem 1rem; background: #ffffff; border-top: 1px solid rgba(0,0,0,0.04); }
+.ds-color-info .name { font-size: 0.8125rem; color: #0f172a; font-weight: 600; }
+.ds-color-info .value { font-size: 0.6875rem; color: #64748b; margin-top: 0.25rem; }
+
+/* Type Table */
+.ds-type-table { max-width: 80rem; margin: 0 auto; padding: 0 1.5rem 3rem; }
+.ds-type-row { display: flex; align-items: baseline; gap: 2rem; padding: 1.25rem 0; border-bottom: 1px solid rgba(0,0,0,0.05); flex-wrap: wrap; }
+.ds-type-name { flex: 0 0 140px; font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; font-weight: 600; }
+.ds-type-preview { flex: 1; min-width: 200px; color: #0f172a;}
+.ds-type-spec { flex: 0 0 auto; font-size: 0.6875rem; color: #94a3b8; font-weight: 500; text-align: right; }
+
+/* Components */
+.ds-component-group { background: #ffffff; border: 1px solid rgba(0,0,0,0.06); border-radius: 1.5rem; padding: 2rem; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.02); }
+.ds-component-label { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; font-weight: 600; margin-bottom: 1.5rem; }
+.ds-states-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+
+/* Glass Card Premium */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 32px 0 rgba(14, 165, 233, 0.05), inset 0 0 0 1px rgba(255,255,255,0.5);
+}
+
+/* Dark Glass Card Premium (for the dark section) */
+.dark-glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+
+/* Beam Button Light Mode */
+.btn-beam {
+  position: relative;
+  overflow: hidden;
+}
+.btn-beam::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 9999px;
+  padding: 1.5px;
+  background: conic-gradient(from 0deg, transparent 0 340deg, #0ea5e9 360deg);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.btn-beam:hover::before {
+  opacity: 1;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Flashlight Card Light Mode */
+.flashlight-card {
+  position: relative;
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+.flashlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    600px circle at var(--mouse-x) var(--mouse-y),
+    rgba(14, 165, 233, 0.08),
+    transparent 40%
+  );
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+  z-index: 1;
+}
+.flashlight-card-border {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    400px circle at var(--mouse-x) var(--mouse-y),
+    rgba(14, 165, 233, 0.4),
+    transparent 40%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.5s;
+  z-index: 2;
+}
+.flashlight-card:hover::before,
+.flashlight-card:hover .flashlight-card-border {
+  opacity: 1;
+}
+
+/* Micro-animations */
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -8px rgba(14, 165, 233, 0.15);
+}
+
+/* Clip Reveal */
+@keyframes clip-reveal-down {
+  0% { clip-path: inset(0 0 100% 0); opacity: 0;}
+  100% { clip-path: inset(0 0 0 0); opacity: 1;}
+}
+.animate-clip-down {
+  animation: clip-reveal-down 1s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+/* Image Parallax */
+.parallax-bg {
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* Marquee */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("animate");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+  document.querySelectorAll(".animate-on-scroll").forEach((el) => {
+    observer.observe(el);
+  });
+
+  // Flashlight Effect Tracking
+  const flashlightCards = document.querySelectorAll('.flashlight-card');
+  flashlightCards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty('--mouse-x', `${x}px`);
+      card.style.setProperty('--mouse-y', `${y}px`);
+    });
+  });
+});
+</script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-body antialiased relative selection:bg-brand-500 selection:text-white">
+
+<!-- Background Textures -->
+<div class="fixed inset-0 z-0 pointer-events-none opacity-[0.03]" style="background-image: radial-gradient(circle at 2px 2px, #0f172a 1px, transparent 0); background-size: 32px 32px;"></div>
+<div class="fixed top-0 left-0 w-full h-full z-0 pointer-events-none overflow-hidden">
+  <div class="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-brand-400/10 blur-[120px]"></div>
+  <div class="absolute top-[40%] -right-[10%] w-[40%] h-[60%] rounded-full bg-medical-primary/5 blur-[120px]"></div>
+</div>
+
+<!-- Sticky Nav -->
+<nav class="ds-nav shadow-sm">
+  <div class="ds-nav-inner">
+    <div class="font-sans font-bold text-slate-900 mr-4 flex items-center gap-2">
+      <iconify-icon icon="solar:eye-bold-duotone" class="text-brand-500 text-xl"></iconify-icon>
+      Lions Health DS
+    </div>
+    <a href="#ds-hero">Hero</a>
+    <a href="#ds-typography">Typography</a>
+    <a href="#ds-colors">Colors & Surfaces</a>
+    <a href="#ds-components">UI Components</a>
+    <a href="#ds-layout">Layout & Cards</a>
+    <a href="#ds-motion">Motion & Interaction</a>
+  </div>
+</nav>
+
+<div class="relative z-10">
+
+<!-- ================= HERO ================= -->
+<main class="relative flex min-h-[90vh] items-center justify-center overflow-hidden" id="ds-hero">
+  <section class="max-w-7xl mx-auto px-6 py-20 text-center relative z-10 w-full">
+    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 shadow-sm mb-8 animate-on-scroll" style="animation-delay: 0.1s;">
+      <iconify-icon icon="solar:shield-check-bold-duotone" class="text-brand-500"></iconify-icon>
+      <span class="text-xs font-semibold text-slate-700 tracking-wide uppercase">Design System 2.0</span>
+    </div>
+    <h1 class="text-5xl md:text-7xl lg:text-8xl font-sans font-bold tracking-tight text-slate-900 mb-6 animate-on-scroll" style="animation-delay: 0.2s;">
+      Hospital de Olhos Lions
+      <span class="block mt-2 text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-brand-500 to-medical-primary pb-2">
+        Credibilidade & Inovação
+      </span>
+    </h1>
+    <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-10 font-body leading-relaxed animate-on-scroll" style="animation-delay: 0.3s;">
+      Uma linguagem visual premium, limpa e responsiva, projetada para transmitir confiança, segurança e excelência médica em oftalmologia e nefrologia.
+    </p>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-on-scroll" style="animation-delay: 0.4s;">
+      <a href="#ds-components" class="group relative px-8 py-3.5 bg-slate-900 text-white rounded-full font-medium overflow-hidden shadow-lg shadow-slate-900/20 hover:shadow-xl hover:shadow-brand-500/20 transition-all hover:-translate-y-0.5 btn-beam">
+        <span class="relative z-10 flex items-center gap-2">
+          Explorar Componentes
+          <iconify-icon icon="solar:arrow-right-linear" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+        </span>
+      </a>
+      <a href="#ds-typography" class="px-8 py-3.5 bg-white text-slate-700 border border-slate-200 rounded-full font-medium hover:bg-slate-50 transition-colors shadow-sm">
+        Ver Tipografia
+      </a>
+    </div>
+  </section>
+</main>
+
+<div class="ds-divider"></div>
+
+<!-- ================= TYPOGRAPHY ================= -->
+<div id="ds-typography"></div>
+<div class="ds-section-header animate-on-scroll">
+  <div class="ds-section-label"><iconify-icon icon="solar:text-bold-duotone"></iconify-icon> Fundação</div>
+  <h2 class="ds-section-title">Tipografia Institucional</h2>
+  <p class="ds-section-desc">Uso de <b>Plus Jakarta Sans</b> para títulos (transmitindo modernidade e clareza) e <b>Inter</b> para corpo de texto (focando em legibilidade clínica).</p>
+</div>
+<div class="ds-type-table animate-on-scroll">
+  <div class="ds-type-row">
+    <div class="ds-type-name">Heading 1</div>
+    <div class="ds-type-preview">
+      <h1 class="text-5xl md:text-6xl font-bold tracking-tight text-slate-900 font-sans">Especialistas em Visão</h1>
+    </div>
+    <div class="ds-type-spec">48-60px / Plus Jakarta Sans / Bold</div>
+  </div>
+  <div class="ds-type-row">
+    <div class="ds-type-name">Heading 2</div>
+    <div class="ds-type-preview">
+      <h2 class="text-4xl md:text-5xl font-semibold tracking-tight text-slate-800 font-sans">Nossos Tratamentos</h2>
+    </div>
+    <div class="ds-type-spec">36-48px / Plus Jakarta Sans / SemiBold</div>
+  </div>
+  <div class="ds-type-row">
+    <div class="ds-type-name">Heading 3</div>
+    <div class="ds-type-preview">
+      <h3 class="text-2xl md:text-3xl font-medium tracking-tight text-slate-800 font-sans">Corpo Clínico Especializado</h3>
+    </div>
+    <div class="ds-type-spec">24-30px / Plus Jakarta Sans / Medium</div>
+  </div>
+  <div class="ds-type-row">
+    <div class="ds-type-name">Body Large</div>
+    <div class="ds-type-preview">
+      <p class="text-lg text-slate-600 leading-relaxed font-body">Nosso compromisso é com a devolução da qualidade de vida através do combate à cegueira reversível.</p>
+    </div>
+    <div class="ds-type-spec">18px / Inter / Regular</div>
+  </div>
+  <div class="ds-type-row">
+    <div class="ds-type-name">Body Regular</div>
+    <div class="ds-type-preview">
+      <p class="text-base text-slate-600 leading-relaxed font-body">A parceria com a Fundação Pró-Rim expandiu nossos horizontes para a nefrologia, oferecendo suporte vital aos pacientes.</p>
+    </div>
+    <div class="ds-type-spec">16px / Inter / Regular</div>
+  </div>
+  <div class="ds-type-row">
+    <div class="ds-type-name">Micro / Label</div>
+    <div class="ds-type-preview">
+      <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 font-sans">Agendamento via SUS</span>
+    </div>
+    <div class="ds-type-spec">12px / Plus Jakarta / SemiBold</div>
+  </div>
+</div>
+
+<div class="ds-divider"></div>
+
+<!-- ================= COLORS & SURFACES ================= -->
+<div id="ds-colors"></div>
+<div class="ds-section-header animate-on-scroll">
+  <div class="ds-section-label"><iconify-icon icon="solar:palette-bold-duotone"></iconify-icon> Identidade Visual</div>
+  <h2 class="ds-section-title">Cores & Superfícies</h2>
+  <p class="ds-section-desc">Paleta baseada em tons claros, azuis médicos e verdes para transmitir limpeza, esterilidade e saúde, com contraste adequado para acessibilidade.</p>
+</div>
+
+<div class="max-w-7xl mx-auto px-6 pb-6 animate-on-scroll"><h3 class="ds-component-label">Cores de Fundo e Superfície</h3></div>
+<div class="ds-grid animate-on-scroll">
+  <div class="ds-color-card">
+    <div class="ds-color-swatch bg-slate-50"></div>
+    <div class="ds-color-info"><p class="name">Background Principal</p><p class="value">bg-slate-50 · #f8fafc</p></div>
+  </div>
+  <div class="ds-color-card">
+    <div class="ds-color-swatch bg-white"></div>
+    <div class="ds-color-info"><p class="name">Superfície de Cartões</p><p class="value">bg-white · #ffffff</p></div>
+  </div>
+  <div class="ds-color-card relative">
+    <div class="ds-color-swatch bg-slate-900"></div>
+    <div class="ds-color-info"><p class="name">Dark Impact Surface</p><p class="value">bg-slate-900 · #0f172a</p></div>
+  </div>
+  <div class="ds-color-card relative">
+    <div class="ds-color-swatch bg-white/70 backdrop-blur-md border-b border-white/50"></div>
+    <div class="ds-color-info"><p class="name">Glass Panel</p><p class="value">bg-white/70 backdrop-blur-md</p></div>
+  </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-6 pb-6 pt-6 animate-on-scroll"><h3 class="ds-component-label">Cores da Marca e Acentos</h3></div>
+<div class="ds-grid animate-on-scroll">
+  <div class="ds-color-card">
+    <div class="ds-color-swatch bg-brand-500"></div>
+    <div class="ds-color-info"><p class="name">Azul Lions (Primária)</p><p class="value">bg-brand-500 · #0ea5e9</p></div>
+  </div>
+  <div class="ds-color-card">
+    <div class="ds-color-swatch bg-brand-900"></div>
+    <div class="ds-color-info"><p class="name">Azul Escuro Institucional</p><p class="value">bg-brand-900 · #0c4a6e</p></div>
+  </div>
+  <div class="ds-color-card">
+    <div class="ds-color-swatch bg-medical-primary"></div>
+    <div class="ds-color-info"><p class="name">Verde Saúde (Acento)</p><p class="value">bg-medical-primary · #10b981</p></div>
+  </div>
+  <div class="ds-color-card">
+    <div class="ds-color-swatch bg-gradient-to-br from-brand-500 to-brand-700"></div>
+    <div class="ds-color-info"><p class="name">Gradiente Primário</p><p class="value">from-brand-500 to-brand-700</p></div>
+  </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-6 pb-6 pt-6 animate-on-scroll"><h3 class="ds-component-label">Cores de Texto</h3></div>
+<div class="ds-grid animate-on-scroll">
+  <div class="ds-color-card">
+    <div class="ds-color-swatch bg-white flex items-center justify-center"><span class="text-slate-900 text-2xl font-bold font-sans">Aa</span></div>
+    <div class="ds-color-info"><p class="name">text-slate-900</p><p class="value">Títulos Fortes · #0f172a</p></div>
+  </div>
+  <div class="ds-color-card">
+    <div class="ds-color-swatch bg-white flex items-center justify-center"><span class="text-slate-600 text-2xl font-medium font-body">Aa</span></div>
+    <div class="ds-color-info"><p class="name">text-slate-600</p><p class="value">Corpo de Texto · #475569</p></div>
+  </div>
+  <div class="ds-color-card">
+    <div class="ds-color-swatch bg-brand-900 flex items-center justify-center"><span class="text-white text-2xl font-medium font-sans">Aa</span></div>
+    <div class="ds-color-info"><p class="name">text-white</p><p class="value">Sobre Fundo Escuro · #ffffff</p></div>
+  </div>
+  <div class="ds-color-card">
+    <div class="ds-color-swatch bg-brand-900 flex items-center justify-center"><span class="text-brand-100 text-2xl font-medium font-sans">Aa</span></div>
+    <div class="ds-color-info"><p class="name">text-brand-100</p><p class="value">Corpo Sobre Fundo Escuro</p></div>
+  </div>
+</div>
+
+<div class="ds-divider"></div>
+
+<!-- ================= UI COMPONENTS ================= -->
+<div id="ds-components"></div>
+<div class="ds-section-header animate-on-scroll">
+  <div class="ds-section-label"><iconify-icon icon="solar:widget-bold-duotone"></iconify-icon> Elementos</div>
+  <h2 class="ds-section-title">UI Components</h2>
+  <p class="ds-section-desc">Botões, emblemas e elementos interativos adaptados para um tema claro com toques sutis de animação premium (beam borders, shadows dinâmicas).</p>
+</div>
+
+<div class="max-w-7xl mx-auto px-6 pb-12 flex flex-col gap-8">
+  
+  <div class="ds-component-group animate-on-scroll">
+    <p class="ds-component-label">Buttons — Primários e Secundários</p>
+    <div class="ds-states-row">
+      <!-- Primary -->
+      <button class="relative px-6 py-3 bg-brand-500 text-white rounded-full font-medium shadow-md shadow-brand-500/20 hover:shadow-lg hover:shadow-brand-500/40 hover:-translate-y-0.5 transition-all flex items-center gap-2">
+        Agendar Consulta
+        <iconify-icon icon="solar:calendar-bold-duotone"></iconify-icon>
+      </button>
+      
+      <!-- Premium Dark -->
+      <button class="relative px-6 py-3 bg-slate-900 text-white rounded-full font-medium shadow-md hover:bg-slate-800 hover:-translate-y-0.5 transition-all flex items-center gap-2 btn-beam">
+        <span class="relative z-10 flex items-center gap-2">Doações e Apoio <iconify-icon icon="solar:heart-bold-duotone" class="text-medical-primary"></iconify-icon></span>
+      </button>
+
+      <!-- Outline -->
+      <button class="px-6 py-3 bg-white text-brand-600 border border-brand-200 rounded-full font-medium hover:bg-brand-50 hover:border-brand-300 transition-all shadow-sm">
+        Nossas Especialidades
+      </button>
+      
+      <!-- Ghost -->
+      <button class="px-6 py-3 text-slate-600 font-medium hover:text-brand-600 hover:bg-slate-100 rounded-full transition-all flex items-center gap-2">
+        Saiba Mais
+        <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+      </button>
+    </div>
+  </div>
+
+  <div class="ds-component-group animate-on-scroll">
+    <p class="ds-component-label">Pills & Badges</p>
+    <div class="ds-states-row">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-brand-600 border border-blue-100 text-xs font-semibold">
+        <iconify-icon icon="solar:eye-bold-duotone"></iconify-icon>
+        Oftalmologia
+      </div>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-medical-dark border border-emerald-100 text-xs font-semibold">
+        <iconify-icon icon="solar:droplet-bold-duotone"></iconify-icon>
+        Nefrologia
+      </div>
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200 text-xs font-medium">
+        <span class="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse"></span>
+        Atendimento SUS
+      </div>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white shadow-sm border border-slate-100 text-xs font-semibold text-slate-700">
+        <iconify-icon icon="solar:star-bold-duotone" class="text-yellow-500"></iconify-icon>
+        Referência Estadual
+      </div>
+    </div>
+  </div>
+
+  <div class="ds-component-group animate-on-scroll">
+    <p class="ds-component-label">Inputs & Forms</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl">
+      <div class="space-y-1.5">
+        <label class="text-sm font-medium text-slate-700">Nome Completo</label>
+        <input type="text" placeholder="Digite seu nome" class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-600 shadow-sm" />
+      </div>
+      <div class="space-y-1.5">
+        <label class="text-sm font-medium text-slate-700">Especialidade</label>
+        <select class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-slate-600 shadow-sm appearance-none">
+          <option>Selecione...</option>
+          <option>Catarata</option>
+          <option>Hemodiálise</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="ds-divider"></div>
+
+<!-- ================= LAYOUT & CARDS ================= -->
+<div id="ds-layout"></div>
+<div class="ds-section-header animate-on-scroll">
+  <div class="ds-section-label"><iconify-icon icon="solar:layers-bold-duotone"></iconify-icon> Estrutura</div>
+  <h2 class="ds-section-title">Cards Interativos & Grids</h2>
+  <p class="ds-section-desc">Cartões de especialidades, infraestrutura e métricas. Desenhados para focar no conteúdo com microinterações de ponta (Flashlight Effect adaptado e Glassmorphism).</p>
+</div>
+
+<div class="max-w-7xl mx-auto px-6 pb-12 flex flex-col gap-12">
+  
+  <!-- Flashlight Premium Feature Cards -->
+  <div>
+    <h3 class="ds-component-label">Service Cards (Hover Effect - Light Flashlight)</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      
+      <!-- Card 1 -->
+      <div class="flashlight-card p-8 rounded-2xl hover-lift flex flex-col h-full group animate-on-scroll cursor-pointer">
+        <div class="flashlight-card-border"></div>
+        <div class="relative z-10 flex flex-col h-full">
+          <div class="w-14 h-14 bg-blue-50 text-brand-600 rounded-xl flex items-center justify-center mb-6 border border-blue-100 group-hover:bg-brand-500 group-hover:text-white transition-colors duration-300">
+            <iconify-icon icon="solar:eye-bold-duotone" class="text-3xl"></iconify-icon>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-3 font-sans group-hover:text-brand-600 transition-colors">Cirurgia de Catarata</h3>
+          <p class="text-slate-600 font-body text-sm leading-relaxed mb-6 flex-grow">
+            Devolvendo a visão com tecnologia de ponta. Milhares de cirurgias realizadas para pacientes do SUS.
+          </p>
+          <div class="flex items-center gap-2 text-sm font-semibold text-brand-600 group-hover:translate-x-2 transition-transform mt-auto">
+            Saiba mais <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="flashlight-card p-8 rounded-2xl hover-lift flex flex-col h-full group animate-on-scroll cursor-pointer" style="animation-delay: 0.1s;">
+        <div class="flashlight-card-border"></div>
+        <div class="relative z-10 flex flex-col h-full">
+          <div class="w-14 h-14 bg-emerald-50 text-medical-primary rounded-xl flex items-center justify-center mb-6 border border-emerald-100 group-hover:bg-medical-primary group-hover:text-white transition-colors duration-300">
+            <iconify-icon icon="solar:droplet-bold-duotone" class="text-3xl"></iconify-icon>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-3 font-sans group-hover:text-medical-primary transition-colors">Hemodiálise</h3>
+          <p class="text-slate-600 font-body text-sm leading-relaxed mb-6 flex-grow">
+            Centro moderno em parceria com a Fundação Pró-Rim, garantindo conforto e excelência no tratamento renal.
+          </p>
+          <div class="flex items-center gap-2 text-sm font-semibold text-medical-primary group-hover:translate-x-2 transition-transform mt-auto">
+            Saiba mais <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="flashlight-card p-8 rounded-2xl hover-lift flex flex-col h-full group animate-on-scroll cursor-pointer" style="animation-delay: 0.2s;">
+        <div class="flashlight-card-border"></div>
+        <div class="relative z-10 flex flex-col h-full">
+          <div class="w-14 h-14 bg-slate-100 text-slate-600 rounded-xl flex items-center justify-center mb-6 border border-slate-200 group-hover:bg-slate-900 group-hover:text-white transition-colors duration-300">
+            <iconify-icon icon="solar:stethoscope-bold-duotone" class="text-3xl"></iconify-icon>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-3 font-sans group-hover:text-slate-900 transition-colors">Consultas Especializadas</h3>
+          <p class="text-slate-600 font-body text-sm leading-relaxed mb-6 flex-grow">
+            Atendimento humanizado com corpo clínico altamente capacitado para diagnósticos precisos.
+          </p>
+          <div class="flex items-center gap-2 text-sm font-semibold text-slate-900 group-hover:translate-x-2 transition-transform mt-auto">
+            Agendar <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Metric / Impact Section (Dark Mode Premium Impact) -->
+  <div class="animate-on-scroll">
+    <h3 class="ds-component-label">Impact Layout (Dark Theme + Glassmorphism)</h3>
+    <div class="relative rounded-[2rem] overflow-hidden bg-brand-950 p-10 md:p-16 flex flex-col md:flex-row items-center justify-between gap-10 shadow-2xl">
+      <!-- Decor bg -->
+      <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L3N2Zz4=')] opacity-50"></div>
+      <div class="absolute -top-32 -right-32 w-[500px] h-[500px] bg-brand-500 rounded-full blur-[120px] opacity-30 pointer-events-none"></div>
+      
+      <div class="relative z-10 text-white max-w-lg">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold uppercase tracking-wider mb-6">
+          Impacto Social
+        </div>
+        <h3 class="text-4xl md:text-5xl font-bold font-sans mb-4 tracking-tight">Cuidando da Visão e da Vida</h3>
+        <p class="text-brand-100 text-lg leading-relaxed font-body mb-8">A estrutura filantrópica nos permite alcançar quem mais precisa, operando em harmonia com o SUS.</p>
+        
+        <button class="relative px-6 py-3 bg-white text-brand-900 rounded-full font-semibold hover:bg-slate-100 transition-all flex items-center gap-2">
+          Conheça Nossa História
+          <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+        </button>
+      </div>
+
+      <div class="relative z-10 grid grid-cols-2 gap-4 w-full md:w-auto">
+        <div class="dark-glass-card p-6 rounded-2xl hover:-translate-y-1 transition-transform cursor-default">
+          <div class="text-4xl md:text-5xl font-bold font-sans text-white mb-2">+10k</div>
+          <div class="text-sm text-brand-200 font-medium font-sans">Cirurgias Anuais</div>
+        </div>
+        <div class="dark-glass-card p-6 rounded-2xl mt-8 hover:-translate-y-1 transition-transform cursor-default">
+          <div class="text-4xl md:text-5xl font-bold font-sans text-white mb-2">100%</div>
+          <div class="text-sm text-brand-200 font-medium font-sans">Dedicação SUS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="ds-divider"></div>
+
+<!-- ================= MOTION & INTERACTION ================= -->
+<div id="ds-motion"></div>
+<div class="ds-section-header animate-on-scroll">
+  <div class="ds-section-label"><iconify-icon icon="solar:play-stream-bold-duotone"></iconify-icon> Experiência</div>
+  <h2 class="ds-section-title">Animações & Microinterações</h2>
+  <p class="ds-section-desc">Uma amostra dos efeitos de transição, revelação e microinterações aplicadas ao longo da interface para manter o engajamento de forma elegante, inspiradas nos melhores sites premiados.</p>
+</div>
+
+<div class="max-w-7xl mx-auto px-6 pb-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+  
+  <!-- Clip Reveal Demo -->
+  <div class="ds-component-group flex flex-col justify-center items-center text-center animate-on-scroll min-h-[280px]">
+    <div class="overflow-hidden mb-6">
+      <h3 class="text-4xl font-bold text-slate-900 font-sans animate-clip-down" style="animation-delay: 0.5s; opacity: 0;">Clip Reveal</h3>
+    </div>
+    <p class="text-sm text-slate-500 font-mono mb-6">Revelação vertical mascarada, ideal para grandes títulos de seções Hero.</p>
+    <button onclick="let el = document.querySelector('.animate-clip-down'); el.style.animation='none'; el.offsetHeight; el.style.animation='';" class="px-4 py-2 bg-slate-100 text-slate-600 rounded-full text-xs font-semibold hover:bg-slate-200 flex items-center gap-2">
+      <iconify-icon icon="solar:refresh-linear"></iconify-icon> Replay
+    </button>
+  </div>
+
+  <!-- Hover Lift Demo -->
+  <div class="ds-component-group flex flex-col justify-center items-center text-center animate-on-scroll min-h-[280px]">
+    <div class="relative mb-8">
+      <div class="w-16 h-16 bg-white rounded-2xl shadow-lg flex items-center justify-center border border-slate-100 hover-lift cursor-pointer z-10 relative">
+        <iconify-icon icon="solar:heart-pulse-bold-duotone" class="text-3xl text-brand-500"></iconify-icon>
+      </div>
+      <div class="absolute inset-0 bg-brand-400 rounded-2xl blur-md opacity-20 animate-pulse pointer-events-none"></div>
+    </div>
+    <h3 class="text-xl font-bold text-slate-900 font-sans mb-2">Hover Lift & Glow</h3>
+    <p class="text-sm text-slate-500 font-mono">Feedback tátil visual ao interagir com cartões e ícones (Passe o mouse).</p>
+  </div>
+
+  <!-- Infinite Marquee Demo -->
+  <div class="ds-component-group flex flex-col justify-center items-center text-center animate-on-scroll min-h-[280px] md:col-span-2 lg:col-span-1 overflow-hidden relative">
+    <div class="absolute left-0 top-0 bottom-0 w-12 bg-gradient-to-r from-white to-transparent z-10"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-12 bg-gradient-to-l from-white to-transparent z-10"></div>
+    
+    <div class="flex w-[200%] animate-marquee mb-8 opacity-60">
+      <div class="flex justify-around w-1/2 items-center gap-8 px-4 text-slate-400">
+         <iconify-icon icon="solar:hospital-bold-duotone" class="text-4xl"></iconify-icon>
+         <iconify-icon icon="solar:user-hand-up-bold-duotone" class="text-4xl"></iconify-icon>
+         <iconify-icon icon="solar:shield-check-bold-duotone" class="text-4xl"></iconify-icon>
+         <iconify-icon icon="solar:medical-kit-bold-duotone" class="text-4xl"></iconify-icon>
+      </div>
+      <div class="flex justify-around w-1/2 items-center gap-8 px-4 text-slate-400">
+         <iconify-icon icon="solar:hospital-bold-duotone" class="text-4xl"></iconify-icon>
+         <iconify-icon icon="solar:user-hand-up-bold-duotone" class="text-4xl"></iconify-icon>
+         <iconify-icon icon="solar:shield-check-bold-duotone" class="text-4xl"></iconify-icon>
+         <iconify-icon icon="solar:medical-kit-bold-duotone" class="text-4xl"></iconify-icon>
+      </div>
+    </div>
+    
+    <h3 class="text-xl font-bold text-slate-900 font-sans mb-2 z-20 relative">Infinite Loop</h3>
+    <p class="text-sm text-slate-500 font-mono z-20 relative">Usado para parceiros, logotipos e selos de qualidade.</p>
+  </div>
+
+</div>
+
+<!-- Footer Simple -->
+<footer class="bg-slate-900 py-12 text-center text-slate-400 border-t border-slate-800 relative z-10">
+  <p class="font-sans font-medium text-slate-200">Design System 02 • Hospital de Olhos Lions</p>
+  <p class="text-xs mt-2 font-mono">Desenvolvido com foco em confiança, clareza e design premium (Light Theme).</p>
+</footer>
+
+</div>
+</body>
+</html>
