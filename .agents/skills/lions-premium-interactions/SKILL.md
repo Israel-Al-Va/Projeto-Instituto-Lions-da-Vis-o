@@ -36,11 +36,11 @@ A Navbar deve iniciar invisível (background `transparent`), mesclando-se com a 
 - Centralize os agrupamentos Mobile-First (ex: use `w-max mx-auto` para centralizar blocos `flex-col` alinhados à esquerda).
 - Respeite `prefers-reduced-motion` para acessibilidade médica.
 
-## 7. Seamless Section Transitions (Hero to Content)
-Transições secas ou linhas divisórias de 1px entre o Hero Video e a segunda dobra quebram a imersão. Para criar a ilusão de que o vídeo "derrete" para o conteúdo:
-1. O gradiente principal que cobre o vídeo deve terminar na cor sólida idêntica à do fundo da próxima dobra (ex: `to-[#020617]`).
-2. Adicione uma máscara local no rodapé do container do vídeo: `<div class="absolute bottom-0 left-0 w-full h-48 bg-gradient-to-t from-[#020617] to-transparent pointer-events-none z-10"></div>`.
-3. Remova bordas ou paddings que furem essa interseção.
+## 7. Seamless Section Transitions (Global Fluidity)
+Transições secas (mudanças rígidas de cor de background) ou linhas divisórias/SVGs quebram a imersão. Para criar a ilusão de um site "infinito" e contínuo:
+1. O corpo (`body` ou a `main`) deve deter o background base escuro (ex: `bg-slate-950`) e as texturas como o Constellation Network.
+2. **Todas as Dobras (Sections):** Devem possuir `bg-transparent`.
+3. O peso visual e a separação de conteúdo ocorrem através de "Premium Background Glows" (atmosferas flutuantes) espalhadas estrategicamente atrás dos elementos, e não por quebras horizontais na tela.
 
 ## 8. Conflitos de Renderização (Text-Reveal vs CSS Clip-Text)
 - **O Problema:** Aplicar simultaneamente a classe `text-transparent bg-clip-text` com classes de animação JS baseadas em GSAP/IntersectionObserver (como `text-reveal-up`) causa o sumiço completo do elemento no DOM renderizado.
@@ -49,3 +49,14 @@ Transições secas ou linhas divisórias de 1px entre o Hero Video e a segunda d
 ## 9. Premium Background Glows (Atmospherics)
 - Em seções Dark Mode, evite o aspecto de "vazio profundo". Utilize orbs de luz atmosférica em absolute no fundo (`z-0`).
 - **Padrão:** `<div class="absolute top-[X] left-[Y] w-[600px] h-[600px] bg-brand-500/10 rounded-full blur-[120px] pointer-events-none animate-pulse"></div>`
+
+## 10. Conflitos de Tailwind: Hover vs Background Gradient
+- **O Problema:** Quando um card possui `bg-gradient-to-br` (que gera um `background-image` no CSS puro), tentar alterar a cor de fundo no hover com `group-hover:bg-white` (que altera o `background-color`) falhará visualmente. O gradiente continuará sobrepondo a cor, mas outras classes (como a cor do ícone/texto) mudarão, gerando invisibilidade/baixo contraste.
+- **Solução:** Nunca misture `bg-color` com `bg-gradient`. Se o estado original é gradiente, a transição no hover **deve** manipular as stops do gradiente: `group-hover:from-white group-hover:to-slate-200`.
+
+## 11. Lazy Load Facade (YouTube IFrame Anti-Error 153)
+- **O Problema:** Inserir `<iframe>` brutos do YouTube, mesmo usando bibliotecas wrapper (como Plyr.js), frequentemente resulta no **Erro 153** (bloqueio do servidor do Google por direitos ou por origem local de arquivos html). Além de pesarem o carregamento inicial.
+- **Solução (Awwwards Standard):** Não use `<iframe>`. Reconstrua o player através de uma fachada estonteante `<a>` (Lazy Load Facade):
+  1. Use um container `aspect-video rounded-[...]` englobando uma tag `<img>`.
+  2. Pegue a capa oficial e garantida do vídeo no YouTube via `https://i.ytimg.com/vi/[VIDEO_ID]/hqdefault.jpg` (Não use `maxresdefault.jpg` como fallback inicial, pois pode retornar 404 e tela cinza se a resolução não existir).
+  3. Envolva em um `<a target="_blank">` para o vídeo nativo. Adicione Overlay Vignette interativo e um Botão de Play "Glass" que cresce e pulsa no hover. Isso garante performance brutal e zero erros.
