@@ -210,7 +210,12 @@ body {
 
 /* Glassmorphism Header */
 .glass-header {
-  background: rgba(2, 6, 23, 0.6);
+  background: transparent;
+  transition: background-color 0.4s ease, backdrop-filter 0.4s ease, border-color 0.4s ease;
+  border-bottom: 1px solid transparent;
+}
+.glass-header.scrolled {
+  background: rgba(2, 6, 23, 0.85);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(255,255,255,0.05);
@@ -249,6 +254,11 @@ body {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+
+/* Sombra de texto forte para legibilidade sobre vídeos claros */
+.text-shadow-hard {
+  text-shadow: 0px 2px 10px rgba(0,0,0,0.8), 0px 4px 20px rgba(0,0,0,0.5);
+}
 </style>
 </head>
 <body class="bg-[#020617] text-slate-50 min-h-screen overflow-x-hidden relative">
@@ -260,12 +270,12 @@ body {
       <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
         <!-- Logo Area -->
         <div class="flex items-center gap-4">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center text-white shadow-[0_0_20px_rgba(14,165,233,0.3)]">
-            <iconify-icon icon="solar:eye-bold-duotone" class="text-2xl"></iconify-icon>
+          <div class="w-12 h-12 flex items-center justify-center">
+            <img src="assets/logo_central.gif" alt="Instituto Lions da Visão" class="w-full h-full object-contain drop-shadow-md">
           </div>
           <div>
-            <h1 class="font-sans font-bold text-lg tracking-tight leading-none">Instituto Lions da Visão</h1>
-            <p class="font-mono text-xs text-brand-400 tracking-widest mt-1">DISTRITO LD-9</p>
+            <h1 class="font-sans font-bold text-lg tracking-tight leading-none text-white drop-shadow-md">Instituto Lions da Visão</h1>
+            <p class="font-mono text-xs text-brand-400 tracking-widest mt-1 drop-shadow-md">DISTRITO LD-9</p>
           </div>
         </div>
         
@@ -304,15 +314,27 @@ body {
   </header>
 
   <!-- Hero Section -->
-  <main class="relative pt-40 pb-20 lg:pt-48 lg:pb-32 min-h-screen flex items-center" id="hero">
-    <!-- Constellation Canvas Container -->
-    <canvas id="constellation-canvas"></canvas>
+  <main class="relative pt-40 pb-20 lg:pt-48 lg:pb-32 min-h-screen flex items-center justify-center overflow-hidden" id="hero">
+    
+    <!-- Video Background -->
+    <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover z-0">
+      <source src="assets/video_olhos_01.mp4" type="video/mp4">
+    </video>
+    
+    <!-- Subtle Gradient Overlay to ensure text readability without killing video vivacity -->
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-slate-900/10 to-slate-950/80 z-0"></div>
+    
+    <!-- Blur Vignette / Moldura Blur to highlight the eyes -->
+    <div class="absolute inset-0 z-0 pointer-events-none backdrop-blur-[10px] [mask-image:radial-gradient(ellipse_at_center,transparent_35%,black_100%)] -webkit-mask-image:-webkit-radial-gradient(ellipse_at_center,transparent_35%,black_100%)"></div>
 
-    <div class="max-w-7xl mx-auto px-6 md:px-10 w-full relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+    <!-- Constellation Canvas Container -->
+    <canvas id="constellation-canvas" class="z-0"></canvas>
+
+    <div class="max-w-5xl mx-auto px-6 md:px-10 w-full relative z-10">
+      <div class="flex flex-col items-center justify-center text-center">
         
-        <!-- Left Content -->
-        <div class="flex flex-col items-start text-left">
+        <!-- Center Content -->
+        <div class="flex flex-col items-center text-center w-full">
           
           <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8 animate-on-scroll backdrop-blur-md" style="animation-delay: 0.1s;">
             <span class="relative flex h-2 w-2">
@@ -322,15 +344,15 @@ body {
             <span class="text-xs font-semibold text-slate-300 tracking-wider uppercase font-mono">Excelência Médica</span>
           </div>
           
-          <h2 class="text-5xl md:text-6xl lg:text-7xl font-sans font-bold tracking-tighter text-white mb-6 leading-[1.1] text-reveal-up drop-shadow-2xl hero-gradient-text">
+          <h2 class="text-5xl md:text-6xl lg:text-7xl font-sans font-bold tracking-tighter text-white mb-6 leading-[1.1] text-reveal-up drop-shadow-2xl text-shadow-hard">
             Sua visão em primeiro lugar.
           </h2>
           
-          <p class="text-lg md:text-xl text-slate-400 max-w-xl mb-10 font-body leading-relaxed animate-on-scroll" style="animation-delay: 0.4s;">
-            O <strong class="text-white font-medium">Hospital de Olhos Lions de Santa Catarina</strong> une tecnologia de ponta, infraestrutura moderna e profundo compromisso voluntário para cuidar de você e de quem você ama.
+          <p class="text-lg md:text-xl text-slate-100 max-w-2xl mb-10 font-body leading-relaxed animate-on-scroll text-shadow-hard" style="animation-delay: 0.4s;">
+            O <strong class="text-white font-bold">Hospital de Olhos Lions de Santa Catarina</strong> une tecnologia de ponta, infraestrutura moderna e profundo compromisso voluntário para cuidar de você e de quem você ama.
           </p>
           
-          <div class="flex flex-col sm:flex-row items-center gap-6 animate-on-scroll" style="animation-delay: 0.5s;">
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-6 animate-on-scroll" style="animation-delay: 0.5s;">
             <button class="group btn-beam px-8 py-4 bg-brand-500 text-white rounded-full font-medium shadow-[0_0_30px_rgba(14,165,233,0.3)] hover:-translate-y-1 transition-transform flex items-center gap-3 w-full sm:w-auto justify-center">
               <div class="btn-beam-border"></div>
               <div class="btn-shimmer-bg"></div>
@@ -344,57 +366,40 @@ body {
             </button>
           </div>
           
-          <div class="mt-12 flex items-center gap-6 pt-8 border-t border-white/5 w-full animate-on-scroll" style="animation-delay: 0.6s;">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-medical-primary/20 flex items-center justify-center text-medical-primary">
-                <iconify-icon icon="solar:shield-check-bold-duotone" class="text-xl"></iconify-icon>
+          <div class="mt-12 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-8 sm:gap-12 pt-8 border-t border-white/10 w-full animate-on-scroll" style="animation-delay: 0.6s;">
+            
+            <div class="flex items-center gap-3 text-left">
+              <div class="w-12 h-12 rounded-full bg-brand-500/20 flex items-center justify-center text-brand-500 shadow-[0_0_15px_rgba(14,165,233,0.2)]">
+                <iconify-icon icon="solar:users-group-rounded-bold-duotone" class="text-2xl"></iconify-icon>
               </div>
               <div class="flex flex-col">
-                <span class="font-sans font-bold text-sm text-white">Certificação</span>
-                <span class="font-mono text-[10px] text-slate-400 uppercase tracking-widest">Padrão ONA</span>
+                <span class="font-sans font-bold text-base text-white">+10 Mil</span>
+                <span class="font-mono text-[10px] text-slate-300 uppercase tracking-widest">Atendimentos</span>
               </div>
             </div>
             
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-brand-500/20 flex items-center justify-center text-brand-500">
-                <iconify-icon icon="solar:heart-pulse-bold-duotone" class="text-xl"></iconify-icon>
+            <div class="flex items-center gap-3 text-left">
+              <div class="w-12 h-12 rounded-full bg-medical-primary/20 flex items-center justify-center text-medical-primary shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+                <iconify-icon icon="solar:eye-bold-duotone" class="text-2xl"></iconify-icon>
               </div>
               <div class="flex flex-col">
-                <span class="font-sans font-bold text-sm text-white">+50 Mil</span>
-                <span class="font-mono text-[10px] text-slate-400 uppercase tracking-widest">Atendimentos/Ano</span>
+                <span class="font-sans font-bold text-base text-white">+150</span>
+                <span class="font-mono text-[10px] text-slate-300 uppercase tracking-widest">Cirurgias de Catarata</span>
               </div>
             </div>
+
+            <div class="flex items-center gap-3 text-left">
+              <div class="w-12 h-12 rounded-full bg-brand-400/20 flex items-center justify-center text-brand-300 shadow-[0_0_15px_rgba(56,189,248,0.2)]">
+                <iconify-icon icon="solar:camera-square-bold-duotone" class="text-2xl"></iconify-icon>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-sans font-bold text-base text-white">+850</span>
+                <span class="font-mono text-[10px] text-slate-300 uppercase tracking-widest">Retinografias</span>
+              </div>
+            </div>
+
           </div>
           
-        </div>
-        
-        <!-- Right Content: 3D Tilt Image -->
-        <div class="relative w-full aspect-[4/5] lg:aspect-square flex justify-center items-center animate-on-scroll" style="animation-delay: 0.3s;">
-          <div class="tilt-card w-full max-w-md lg:max-w-lg h-full flashlight-card rounded-3xl p-3 shadow-2xl">
-            <div class="flashlight-card-border"></div>
-            
-            <div class="tilt-card-inner w-full h-full rounded-2xl overflow-hidden relative border border-white/10 shadow-inner group">
-              <!-- Background Image -->
-              <div class="absolute inset-0 bg-slate-800 tilt-card-bg">
-                <img src="assets/lions_hospital_building.png" alt="Hospital de Olhos Lions" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700 ease-out" />
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/20 to-transparent"></div>
-              </div>
-              
-              <!-- Floating UI overlay inside the card -->
-              <div class="absolute bottom-6 left-6 right-6 p-5 rounded-2xl bg-slate-900/60 backdrop-blur-md border border-white/10 shadow-xl tilt-card-inner">
-                <div class="flex justify-between items-start mb-3">
-                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-500/20 text-brand-300 text-[10px] font-mono font-bold uppercase tracking-widest border border-brand-500/30">
-                    <span class="w-1.5 h-1.5 rounded-full bg-brand-400 animate-pulse"></span> Unidade Central
-                  </div>
-                  <div class="text-white/60">
-                    <iconify-icon icon="solar:map-point-bold-duotone" class="text-xl"></iconify-icon>
-                  </div>
-                </div>
-                <h3 class="font-sans font-bold text-white text-lg mb-1">Blumenau, SC</h3>
-                <p class="font-body text-slate-400 text-xs">Infraestrutura moderna projetada para excelência em oftalmologia e nefrologia.</p>
-              </div>
-            </div>
-          </div>
         </div>
         
       </div>
@@ -403,6 +408,16 @@ body {
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
+  // Header scroll effect
+  const header = document.querySelector('.glass-header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  });
+
   // Constellation Network Canvas Effect
   const canvas = document.getElementById('constellation-canvas');
   const ctx = canvas.getContext('2d');
@@ -495,8 +510,8 @@ document.addEventListener("DOMContentLoaded", () => {
           ctx.lineTo(adjustedMouseX, adjustedMouseY);
           ctx.stroke();
           
-          particles[i].x -= dx * 0.015;
-          particles[i].y -= dy * 0.015;
+          particles[i].x -= dx * 0.003;
+          particles[i].y -= dy * 0.003;
         }
       }
     }
