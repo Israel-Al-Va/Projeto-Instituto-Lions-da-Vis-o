@@ -75,7 +75,7 @@ body {
 
 /* Constellation Canvas */
 #constellation-canvas {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
@@ -330,7 +330,10 @@ body {
     </video>
     
     <!-- Subtle Gradient Overlay to ensure text readability without killing video vivacity -->
-    <div class="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-slate-900/10 to-slate-950/80 z-0"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-slate-900/10 to-slate-950 z-0"></div>
+    
+    <!-- Seamless Bottom Fade to connect to the next section -->
+    <div class="absolute bottom-0 left-0 w-full h-48 bg-gradient-to-t from-[#020617] via-[#020617]/80 to-transparent z-10 pointer-events-none"></div>
     
     <!-- Blur Vignette / Moldura Blur to highlight the eyes -->
     <div class="absolute inset-0 z-0 pointer-events-none backdrop-blur-[10px] [mask-image:radial-gradient(ellipse_at_center,transparent_35%,black_100%)] -webkit-mask-image:-webkit-radial-gradient(ellipse_at_center,transparent_35%,black_100%)"></div>
@@ -416,82 +419,117 @@ body {
     </div>
   </main>
 
-  <div class="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent w-full relative z-20"></div>
-
   <!-- Dobra 2: Ações Rápidas -->
-  <section id="acoes-rapidas" class="relative py-24 lg:py-32 bg-[#020617] z-10 overflow-hidden">
+  <section id="acoes-rapidas" class="relative pt-32 pb-40 lg:pt-40 lg:pb-48 bg-transparent z-10 overflow-hidden">
     
-    <!-- Background Texture / Glows -->
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-brand-500/5 rounded-full blur-[120px] pointer-events-none"></div>
+    <!-- Background Textures / Animated Glows -->
+    <div class="absolute top-0 left-[10%] w-[600px] h-[600px] bg-brand-500/10 rounded-full blur-[120px] pointer-events-none z-0 animate-pulse" style="animation-duration: 8s;"></div>
+    <div class="absolute bottom-0 right-[5%] w-[500px] h-[500px] bg-medical-primary/5 rounded-full blur-[100px] pointer-events-none z-0 animate-pulse" style="animation-duration: 10s; animation-delay: 2s;"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[400px] bg-brand-400/5 rounded-[100%] blur-[150px] pointer-events-none z-0"></div>
 
     <div class="max-w-7xl mx-auto px-6 md:px-10 relative z-10">
       
       <!-- Section Header -->
-      <div class="flex flex-col items-center text-center mb-16 lg:mb-24 animate-on-scroll">
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-500/10 border border-brand-500/20 text-xs font-semibold text-brand-400 tracking-wider uppercase font-mono mb-6 shadow-[0_0_15px_rgba(14,165,233,0.1)]">
-          <iconify-icon icon="solar:rocket-bold-duotone" class="text-lg"></iconify-icon> Acesso Rápido
+      <div class="flex flex-col items-center text-center mb-20 animate-on-scroll">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/80 backdrop-blur-md border border-white/10 text-xs font-semibold text-brand-400 tracking-wider uppercase font-mono mb-6 shadow-[0_4px_20px_rgba(14,165,233,0.15)] hover:border-brand-500/30 transition-colors cursor-default">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
+          </span>
+          Acesso Rápido
         </div>
-        <h2 class="text-4xl md:text-5xl lg:text-6xl font-sans font-bold tracking-tight text-white mb-6 text-reveal-up drop-shadow-md">
-          Serviços em <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-medical-primary">Destaque</span>
+        <h2 class="text-4xl md:text-5xl lg:text-7xl font-sans font-bold tracking-tight text-white mb-6 text-reveal-up drop-shadow-2xl">
+          Serviços em <span class="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-brand-300 to-medical-primary">Destaque
+            <svg class="absolute -bottom-2 left-0 w-full h-3 text-brand-500/40 opacity-70" viewBox="0 0 100 10" preserveAspectRatio="none">
+              <path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="4" fill="transparent" stroke-linecap="round"/>
+            </svg>
+          </span>
         </h2>
-        <p class="text-slate-400 max-w-2xl font-body text-lg md:text-xl leading-relaxed">
-          Navegue pelas principais áreas do Instituto Lions da Visão e encontre as informações que você precisa de forma ágil e intuitiva.
+        <p class="text-slate-400 max-w-2xl font-body text-lg md:text-xl leading-relaxed mt-4">
+          Navegue pelas principais áreas do <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-medical-primary font-bold drop-shadow-[0_0_15px_rgba(14,165,233,0.3)]">Instituto Lions da Visão</span> e encontre as informações que você precisa de forma ágil e intuitiva.
         </p>
       </div>
 
       <!-- Cards Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 relative">
         
+        <!-- Decoration Line behind cards -->
+        <div class="hidden md:block absolute top-1/2 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-y-1/2 z-0"></div>
+
         <!-- Card 1: Hospital de Olhos -->
-        <a href="#" class="tilt-card flashlight-card group block rounded-3xl p-8 lg:p-10 bg-slate-900/40 backdrop-blur-md border border-white/5 hover:border-brand-500/30 transition-colors animate-on-scroll" style="animation-delay: 0.1s;">
+        <a href="#" class="tilt-card flashlight-card group block rounded-[2.5rem] p-8 lg:p-10 bg-slate-900/60 backdrop-blur-xl border border-white/5 hover:border-brand-500/40 transition-all duration-500 animate-on-scroll relative z-10 shadow-[0_8px_32px_rgba(0,0,0,0.3)] hover:shadow-[0_20px_40px_-10px_rgba(14,165,233,0.2)] hover:-translate-y-2" style="animation-delay: 0.1s;">
           <div class="flashlight-card-border"></div>
-          <div class="tilt-card-inner flex flex-col items-center text-center h-full">
-            <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-brand-500/20 to-brand-600/5 border border-brand-500/20 flex items-center justify-center text-brand-400 mb-8 group-hover:scale-110 transition-transform duration-500 shadow-[0_0_30px_rgba(14,165,233,0.15)] group-hover:shadow-[0_0_40px_rgba(14,165,233,0.3)]">
-              <iconify-icon icon="solar:eye-bold-duotone" class="text-4xl"></iconify-icon>
+          <div class="tilt-card-inner flex flex-col items-center text-center h-full relative z-20">
+            <div class="relative w-20 h-20 mb-8">
+              <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-brand-400/20 to-brand-600/5 border border-brand-500/30 group-hover:scale-110 transition-transform duration-500 shadow-[0_0_30px_rgba(14,165,233,0.2)] group-hover:shadow-[0_0_50px_rgba(14,165,233,0.4)] group-hover:rotate-3"></div>
+              <div class="absolute inset-0 flex items-center justify-center text-brand-400 group-hover:scale-110 transition-transform duration-500 z-10 group-hover:text-white">
+                <iconify-icon icon="solar:eye-bold-duotone" class="text-4xl drop-shadow-md"></iconify-icon>
+              </div>
             </div>
-            <h3 class="text-2xl lg:text-3xl font-sans font-bold text-white mb-4 group-hover:text-brand-400 transition-colors">Hospital de Olhos</h3>
-            <p class="text-slate-400 font-body text-base mb-8 flex-grow leading-relaxed">
+            <h3 class="text-2xl lg:text-3xl font-sans font-bold text-white mb-4 group-hover:text-brand-300 transition-colors tracking-tight">Hospital de Olhos</h3>
+            <p class="text-slate-400 font-body text-base mb-10 flex-grow leading-relaxed group-hover:text-slate-300 transition-colors">
               Agende consultas, exames e conheça nosso corpo clínico especializado em oftalmologia de ponta.
             </p>
-            <div class="inline-flex items-center gap-2 text-brand-400 font-mono text-xs uppercase tracking-widest font-semibold mt-auto px-4 py-2 rounded-full bg-brand-500/10 border border-brand-500/20 group-hover:bg-brand-500 group-hover:text-white transition-all duration-300">
-              Acessar Portal <iconify-icon icon="solar:arrow-right-linear" class="text-base group-hover:translate-x-1 transition-transform"></iconify-icon>
+            
+            <!-- Premium Beam Button -->
+            <div class="btn-beam relative inline-flex items-center justify-center gap-3 w-full py-4 bg-brand-500 text-white rounded-full font-medium shadow-[0_0_20px_rgba(14,165,233,0.3)] mt-auto overflow-hidden">
+              <div class="btn-beam-border"></div>
+              <div class="btn-shimmer-bg"></div>
+              <span class="relative z-10 font-sans tracking-wide text-sm font-bold uppercase">Acessar Portal</span>
+              <iconify-icon icon="solar:arrow-right-linear" class="relative z-10 text-lg group-hover:translate-x-1.5 transition-transform"></iconify-icon>
             </div>
           </div>
         </a>
 
         <!-- Card 2: Secretaria -->
-        <a href="#" class="tilt-card flashlight-card group block rounded-3xl p-8 lg:p-10 bg-slate-900/40 backdrop-blur-md border border-white/5 hover:border-white/20 transition-colors animate-on-scroll" style="animation-delay: 0.2s;">
+        <a href="#" class="tilt-card flashlight-card group block rounded-[2.5rem] p-8 lg:p-10 bg-slate-900/60 backdrop-blur-xl border border-white/5 hover:border-white/20 transition-all duration-500 animate-on-scroll relative z-10 shadow-[0_8px_32px_rgba(0,0,0,0.3)] hover:shadow-[0_20px_40px_-10px_rgba(255,255,255,0.05)] hover:-translate-y-2" style="animation-delay: 0.2s;">
           <div class="flashlight-card-border"></div>
-          <div class="tilt-card-inner flex flex-col items-center text-center h-full">
-            <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-slate-700/30 to-slate-800/10 border border-white/10 flex items-center justify-center text-slate-300 mb-8 group-hover:scale-110 transition-transform duration-500 group-hover:text-white group-hover:border-white/30">
-              <iconify-icon icon="solar:document-text-bold-duotone" class="text-4xl"></iconify-icon>
+          <div class="tilt-card-inner flex flex-col items-center text-center h-full relative z-20">
+            <div class="relative w-20 h-20 mb-8">
+              <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-slate-700/30 to-slate-800/10 border border-white/10 group-hover:scale-110 transition-transform duration-500 group-hover:border-white/30 group-hover:shadow-[0_0_30px_rgba(255,255,255,0.1)] group-hover:-rotate-3"></div>
+              <div class="absolute inset-0 flex items-center justify-center text-slate-300 group-hover:scale-110 transition-transform duration-500 z-10 group-hover:text-white">
+                <iconify-icon icon="solar:document-text-bold-duotone" class="text-4xl drop-shadow-md"></iconify-icon>
+              </div>
             </div>
-            <h3 class="text-2xl lg:text-3xl font-sans font-bold text-white mb-4 transition-colors">Secretaria</h3>
-            <p class="text-slate-400 font-body text-base mb-8 flex-grow leading-relaxed">
-              Acesse documentos institucionais, formulários, convênios e informações para clubes do Distrito LD-9.
+            <h3 class="text-2xl lg:text-3xl font-sans font-bold text-white mb-4 transition-colors tracking-tight">Secretaria</h3>
+            <p class="text-slate-400 font-body text-base mb-10 flex-grow leading-relaxed group-hover:text-slate-300 transition-colors">
+              Acesse atas de reuniões, informativos, calendários de reuniões e estatutos institucionais.
             </p>
-            <div class="inline-flex items-center gap-2 text-slate-300 font-mono text-xs uppercase tracking-widest font-semibold mt-auto px-4 py-2 rounded-full bg-white/5 border border-white/10 group-hover:bg-white group-hover:text-slate-900 transition-all duration-300">
-              Acessar Portal <iconify-icon icon="solar:arrow-right-linear" class="text-base group-hover:translate-x-1 transition-transform"></iconify-icon>
+            
+            <!-- Premium Outline Button -->
+            <div class="relative inline-flex items-center justify-center gap-3 w-full py-4 bg-white/5 backdrop-blur-md text-white border border-white/10 rounded-full font-medium group-hover:bg-white/15 transition-all mt-auto overflow-hidden">
+              <span class="relative z-10 font-sans tracking-wide text-sm font-bold uppercase text-slate-300 group-hover:text-white transition-colors">Acessar Portal</span>
+              <iconify-icon icon="solar:arrow-right-linear" class="relative z-10 text-lg text-slate-400 group-hover:text-white group-hover:translate-x-1.5 transition-all"></iconify-icon>
             </div>
           </div>
         </a>
 
         <!-- Card 3: Administração -->
-        <a href="#" class="tilt-card flashlight-card group block rounded-3xl p-8 lg:p-10 bg-slate-900/40 backdrop-blur-md border border-white/5 hover:border-white/20 transition-colors animate-on-scroll" style="animation-delay: 0.3s;">
+        <a href="#" class="tilt-card flashlight-card group block rounded-[2.5rem] p-8 lg:p-10 bg-slate-900/60 backdrop-blur-xl border border-white/5 hover:border-white/20 transition-all duration-500 animate-on-scroll relative z-10 shadow-[0_8px_32px_rgba(0,0,0,0.3)] hover:shadow-[0_20px_40px_-10px_rgba(255,255,255,0.05)] hover:-translate-y-2" style="animation-delay: 0.3s;">
           <div class="flashlight-card-border"></div>
-          <div class="tilt-card-inner flex flex-col items-center text-center h-full">
-            <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-slate-700/30 to-slate-800/10 border border-white/10 flex items-center justify-center text-slate-300 mb-8 group-hover:scale-110 transition-transform duration-500 group-hover:text-white group-hover:border-white/30">
-              <iconify-icon icon="solar:chart-square-bold-duotone" class="text-4xl"></iconify-icon>
+          <div class="tilt-card-inner flex flex-col items-center text-center h-full relative z-20">
+            <div class="relative w-20 h-20 mb-8">
+              <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-slate-700/30 to-slate-800/10 border border-white/10 group-hover:scale-110 transition-transform duration-500 group-hover:border-white/30 group-hover:shadow-[0_0_30px_rgba(255,255,255,0.1)] group-hover:rotate-3"></div>
+              <div class="absolute inset-0 flex items-center justify-center text-slate-300 group-hover:scale-110 transition-transform duration-500 z-10 group-hover:text-white">
+                <iconify-icon icon="solar:chart-square-bold-duotone" class="text-4xl drop-shadow-md"></iconify-icon>
+              </div>
             </div>
-            <h3 class="text-2xl lg:text-3xl font-sans font-bold text-white mb-4 transition-colors">Administração</h3>
-            <p class="text-slate-400 font-body text-base mb-8 flex-grow leading-relaxed">
-              Transparência, relatórios de gestão, atas de reuniões e comunicados oficiais da diretoria.
+            <h3 class="text-2xl lg:text-3xl font-sans font-bold text-white mb-4 transition-colors tracking-tight">Administração</h3>
+            <p class="text-slate-400 font-body text-base mb-10 flex-grow leading-relaxed group-hover:text-slate-300 transition-colors">
+              Acesse informações sobre a diretoria atual e anteriores, ex-presidentes, comissões, conselhos deliberativos e fiscais.
             </p>
-            <div class="inline-flex items-center gap-2 text-slate-300 font-mono text-xs uppercase tracking-widest font-semibold mt-auto px-4 py-2 rounded-full bg-white/5 border border-white/10 group-hover:bg-white group-hover:text-slate-900 transition-all duration-300">
-              Acessar Portal <iconify-icon icon="solar:arrow-right-linear" class="text-base group-hover:translate-x-1 transition-transform"></iconify-icon>
+            
+            <!-- Premium Outline Button -->
+            <div class="relative inline-flex items-center justify-center gap-3 w-full py-4 bg-white/5 backdrop-blur-md text-white border border-white/10 rounded-full font-medium group-hover:bg-white/15 transition-all mt-auto overflow-hidden">
+              <span class="relative z-10 font-sans tracking-wide text-sm font-bold uppercase text-slate-300 group-hover:text-white transition-colors">Acessar Portal</span>
+              <iconify-icon icon="solar:arrow-right-linear" class="relative z-10 text-lg text-slate-400 group-hover:text-white group-hover:translate-x-1.5 transition-all"></iconify-icon>
             </div>
           </div>
         </a>
+
+      </div>
+    </div>
+  </section>   </a>
 
       </div>
     </div>
@@ -533,9 +571,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const mouse = { x: null, y: null, radius: 250 }; // Increased radius for more interaction
 
   function resize() {
-    // Only resize the canvas container, don't overlap scrollbars
-    width = canvas.parentElement.offsetWidth;
-    height = canvas.parentElement.offsetHeight;
+    // Resize to fill the entire window to allow network on multiple folds
+    width = window.innerWidth;
+    height = window.innerHeight;
     canvas.width = width;
     canvas.height = height;
     initParticles();
