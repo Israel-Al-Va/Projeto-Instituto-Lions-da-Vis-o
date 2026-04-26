@@ -35,3 +35,17 @@ A Navbar deve iniciar invisível (background `transparent`), mesclando-se com a 
 - Mantenha transições suaves (`cubic-bezier`).
 - Centralize os agrupamentos Mobile-First (ex: use `w-max mx-auto` para centralizar blocos `flex-col` alinhados à esquerda).
 - Respeite `prefers-reduced-motion` para acessibilidade médica.
+
+## 7. Seamless Section Transitions (Hero to Content)
+Transições secas ou linhas divisórias de 1px entre o Hero Video e a segunda dobra quebram a imersão. Para criar a ilusão de que o vídeo "derrete" para o conteúdo:
+1. O gradiente principal que cobre o vídeo deve terminar na cor sólida idêntica à do fundo da próxima dobra (ex: `to-[#020617]`).
+2. Adicione uma máscara local no rodapé do container do vídeo: `<div class="absolute bottom-0 left-0 w-full h-48 bg-gradient-to-t from-[#020617] to-transparent pointer-events-none z-10"></div>`.
+3. Remova bordas ou paddings que furem essa interseção.
+
+## 8. Conflitos de Renderização (Text-Reveal vs CSS Clip-Text)
+- **O Problema:** Aplicar simultaneamente a classe `text-transparent bg-clip-text` com classes de animação JS baseadas em GSAP/IntersectionObserver (como `text-reveal-up`) causa o sumiço completo do elemento no DOM renderizado.
+- **Solução:** Não declare gradientes recortados na tag principal da animação. Mantenha a tag wrapper com `text-white`, e aplique o recorte de gradiente apenas em uma tag `<span>` interna.
+
+## 9. Premium Background Glows (Atmospherics)
+- Em seções Dark Mode, evite o aspecto de "vazio profundo". Utilize orbs de luz atmosférica em absolute no fundo (`z-0`).
+- **Padrão:** `<div class="absolute top-[X] left-[Y] w-[600px] h-[600px] bg-brand-500/10 rounded-full blur-[120px] pointer-events-none animate-pulse"></div>`

@@ -13,10 +13,11 @@ Instruções para o efeito de rede de conexões geométricas.
 - **Interação:** O mouse age como um nó verde (#10b981) que atrai e conecta partículas próximas (raio ideal de 250px). **Atenção:** A constante de atração gravitacional (`particles[i].x -= dx * 0.003`) deve ser baixíssima (ex: 0.003) para criar uma atração magnética sutil, elegante e não intrusiva.
 
 ## 2. Implementação Passo-a-Passo
-1. Insira o `<canvas id="constellation-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>`.
-2. Inicialize a classe `Particle` com propriedades de velocidade e posição.
-3. No loop de animação, calcule as distâncias e desenhe as linhas (`strokeText`).
-4. Garanta o `resize` do canvas para evitar distorções em diferentes resoluções.
+1. Insira o `<canvas id="constellation-canvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-0"></canvas>`. Para que o efeito englobe todo o scroll da página, mantenha o `position: fixed` e atrele o redimensionamento do canvas a `window.innerWidth` e `window.innerHeight`.
+2. As seções (dobras) seguintes que desejam mostrar a malha de estrelas ao fundo devem utilizar `bg-transparent` para exibir o canvas posicionado sobre a cor base do `<body>`.
+3. Inicialize a classe `Particle` com propriedades de velocidade e posição.
+4. No loop de animação, calcule as distâncias e desenhe as linhas (`strokeText`).
+5. Garanta o `resize` contínuo do canvas para evitar distorções.
 
 ## 3. Performance e Estética Visual
 - Limite a densidade de partículas com base na área da tela (`width * height / divisor`).
